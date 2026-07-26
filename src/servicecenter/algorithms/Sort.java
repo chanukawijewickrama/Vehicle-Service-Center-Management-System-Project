@@ -8,7 +8,7 @@ public class Sort {
     public static void bubbleSort(Service[] arr) {
         for (int i = 0; i < arr.length - 1; i++) {
             for (int j = 0; j < arr.length - i - 1; j++) {
-                if (arr[j].cost > arr[j + 1].cost) {
+                if (arr[j].getCost() > arr[j + 1].getCost()) {
                     Service temp = arr[j];
                     arr[j] = arr[j + 1];
                     arr[j + 1] = temp;
@@ -23,7 +23,9 @@ public class Sort {
         for (int i = 0; i < arr.length - 1; i++) {
             int min = i;
             for (int j = i + 1; j < arr.length; j++) {
-                if (arr[j].date.before(arr[min].date)) min = j;
+                if (arr[j].getServiceDate().before(arr[min].getServiceDate())) {
+                    min = j;
+                }
             }
             Service temp = arr[i];
             arr[i] = arr[min];
@@ -37,7 +39,7 @@ public class Sort {
         for (int i = 1; i < arr.length; i++) {
             Service key = arr[i];
             int j = i - 1;
-            while (j >= 0 && arr[j].type.compareTo(key.type) > 0) {
+            while (j >= 0 && arr[j].getServiceType().compareTo(key.getServiceType()) > 0) {
                 arr[j + 1] = arr[j];
                 j--;
             }
@@ -69,8 +71,11 @@ public class Sort {
         for (int j = 0; j < n2; j++) R[j] = arr[m + 1 + j];
         int i = 0, j = 0, k = l;
         while (i < n1 && j < n2) {
-            if (L[i].id.compareTo(R[j].id) <= 0) arr[k++] = L[i++];
-            else arr[k++] = R[j++];
+            if (L[i].getServiceId().compareTo(R[j].getServiceId()) <= 0) {
+                arr[k++] = L[i++];
+            } else {
+                arr[k++] = R[j++];
+            }
         }
         while (i < n1) arr[k++] = L[i++];
         while (j < n2) arr[k++] = R[j++];
@@ -94,7 +99,7 @@ public class Sort {
         Service pivot = arr[high];
         int i = low - 1;
         for (int j = low; j < high; j++) {
-            if (arr[j].vehicleNumber.compareTo(pivot.vehicleNumber) <= 0) {
+            if (arr[j].getVehicleNumber().compareTo(pivot.getVehicleNumber()) <= 0) {
                 i++;
                 Service temp = arr[i];
                 arr[i] = arr[j];

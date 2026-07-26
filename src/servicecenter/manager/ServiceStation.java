@@ -218,13 +218,13 @@ public class ServiceStation {
 
         Service s = serviceQueue.remove();
         if (s != null) {
-            s.completed = true;
+            s.setCompleted(true);
             completedServices.add(s);
-            undoStack.push("Processed: " + s.id);
+            undoStack.push("Processed: " + s.getServiceId());
             System.out.println("  ✅ Service Completed!");
-            System.out.println("    ID: " + s.id);
-            System.out.println("    Type: " + s.type);
-            System.out.println("    Cost: Rs." + s.cost);
+            System.out.println("    ID: " + s.getServiceId());
+            System.out.println("    Type: " + s.getServiceType());
+            System.out.println("    Cost: Rs." + s.getCost());
             System.out.println("  📊 Queue: " + serviceQueue.size() + " remaining");
         }
     }
@@ -247,7 +247,9 @@ public class ServiceStation {
         serviceQueue.display();
 
         double total = 0;
-        for (Service s : completedServices) total += s.cost;
+        for (Service s : completedServices) {
+            total += s.getCost();
+        }
         System.out.println("\n  💰 Total Revenue: Rs." + total);
     }
 
@@ -259,7 +261,6 @@ public class ServiceStation {
         System.out.print("  Vehicle Number: ");
         String num = sc.nextLine();
 
-        // Linear Search (Task 3)
         Vehicle[] vArr = vehicles.toArray();
         int idx = Search.linearSearch(vArr, num);
 
@@ -271,7 +272,7 @@ public class ServiceStation {
         Vehicle v = vArr[idx];
         List<Service> list = new ArrayList<>();
         for (Service s : completedServices) {
-            if (s.vehicleNumber.equals(num)) list.add(s);
+            if (s.getVehicleNumber().equals(num)) list.add(s);
         }
 
         if (list.isEmpty()) {
@@ -289,8 +290,8 @@ public class ServiceStation {
         System.out.println("  ├─────────────────────────────────────┤");
 
         for (Service s : list) {
-            System.out.printf("  │  %-15s Rs.%-7.2f│\n", s.type, s.cost);
-            sub += s.cost;
+            System.out.printf("  │  %-15s Rs.%-7.2f│\n", s.getServiceType(), s.getCost());
+            sub += s.getCost();
         }
 
         double charge = sub * 0.10;
@@ -363,10 +364,10 @@ public class ServiceStation {
         System.out.println("  │  SEARCHING                         │");
         System.out.println("  ├─────────────────────────────────────┤");
         long start = System.nanoTime();
-        int idx = Search.linearSearch(arr, arr[0].vehicleNumber);
+        int idx = Search.linearSearch(arr, arr[0].getVehicleNumber());
         long end = System.nanoTime();
         System.out.println("  │  Linear Search: " + (end - start) + " ns");
-        System.out.println("  │    Found: " + arr[idx].id);
+        System.out.println("  │    Found: " + arr[idx].getServiceId());
         System.out.println("  │    Complexity: O(n)");
         System.out.println("  └─────────────────────────────────────┘");
 

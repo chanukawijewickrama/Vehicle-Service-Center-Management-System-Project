@@ -1,11 +1,11 @@
 package servicecenter.model;
 
 public class Vehicle {
-    String number;
+    public String number;
     String type;
-    String model;
+    public String model;
     String engineNo;
-    String ownerName;
+    public String ownerName;
     String ownerPhone;
 
     public Vehicle(String number, String type, String model, String engineNo,
