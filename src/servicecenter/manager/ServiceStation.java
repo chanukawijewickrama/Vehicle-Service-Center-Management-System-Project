@@ -157,7 +157,15 @@ public class ServiceStation {
             System.out.println("17. Exit");
             System.out.print("\nEnter your choice: ");
 
-            int choice = scanner.nextInt();
+            // Handle non-integer input
+            int choice;
+            try {
+                choice = scanner.nextInt();
+            } catch (InputMismatchException e) {
+                System.out.println("Invalid input! Please enter a number.");
+                scanner.nextLine();
+                continue;
+            }
             scanner.nextLine();
 
             switch (choice) {
@@ -179,9 +187,10 @@ public class ServiceStation {
                 case 16: displaySetADT(); break;
                 case 17:
                     System.out.println("Thank you for using the system!");
+                    scanner.close();
                     return;
                 default:
-                    System.out.println("Invalid choice!");
+                    System.out.println("Invalid choice! Please enter 1-17.");
             }
         }
     }
@@ -268,13 +277,32 @@ public class ServiceStation {
         }
 
         System.out.print("Select Service Type (1-" + serviceCategories.length + "): ");
-        int choice = scanner.nextInt();
+        int choice;
+        try {
+            choice = scanner.nextInt();
+        } catch (InputMismatchException e) {
+            System.out.println("Invalid input!");
+            scanner.nextLine();
+            return;
+        }
         scanner.nextLine();
+
+        if (choice < 1 || choice > serviceCategories.length) {
+            System.out.println("Invalid choice!");
+            return;
+        }
 
         String serviceType = serviceCategories[choice - 1];
 
         System.out.print("Enter Cost: ");
-        double cost = scanner.nextDouble();
+        double cost;
+        try {
+            cost = scanner.nextDouble();
+        } catch (InputMismatchException e) {
+            System.out.println("Invalid cost!");
+            scanner.nextLine();
+            return;
+        }
         scanner.nextLine();
 
         Service service = new Service(serviceId, vehicleNumber, serviceType, new Date(), cost);
@@ -365,7 +393,14 @@ public class ServiceStation {
         System.out.println("6. Postorder Traversal");
         System.out.print("Choose option: ");
 
-        int choice = scanner.nextInt();
+        int choice;
+        try {
+            choice = scanner.nextInt();
+        } catch (InputMismatchException e) {
+            System.out.println("Invalid input!");
+            scanner.nextLine();
+            return;
+        }
         scanner.nextLine();
 
         switch (choice) {
@@ -416,7 +451,14 @@ public class ServiceStation {
         System.out.println("6. Postorder Traversal");
         System.out.print("Choose option: ");
 
-        int choice = scanner.nextInt();
+        int choice;
+        try {
+            choice = scanner.nextInt();
+        } catch (InputMismatchException e) {
+            System.out.println("Invalid input!");
+            scanner.nextLine();
+            return;
+        }
         scanner.nextLine();
 
         switch (choice) {
@@ -466,7 +508,14 @@ public class ServiceStation {
         System.out.println("5. Display Statistics");
         System.out.print("Choose option: ");
 
-        int choice = scanner.nextInt();
+        int choice;
+        try {
+            choice = scanner.nextInt();
+        } catch (InputMismatchException e) {
+            System.out.println("Invalid input!");
+            scanner.nextLine();
+            return;
+        }
         scanner.nextLine();
 
         switch (choice) {
@@ -509,7 +558,14 @@ public class ServiceStation {
         System.out.println("5. Add Edge");
         System.out.print("Choose option: ");
 
-        int choice = scanner.nextInt();
+        int choice;
+        try {
+            choice = scanner.nextInt();
+        } catch (InputMismatchException e) {
+            System.out.println("Invalid input!");
+            scanner.nextLine();
+            return;
+        }
         scanner.nextLine();
 
         switch (choice) {
@@ -553,9 +609,7 @@ public class ServiceStation {
             return;
         }
 
-        // Create array for comparison
-        Vehicle[] arr = vehicles.clone();
-        Sort.compareSortingAlgorithms(arr);
+        Sort.compareSortingAlgorithms(vehicles);
     }
 
     // ===== 15. Display Arrays =====
