@@ -13,7 +13,7 @@ public class ServiceQueue {
 
     public void add(Service s) {
         queue.offer(s);
-        System.out.println("  ✅ Added to Queue (Position: " + queue.size() + ")");
+        // System.out.println("  ✅ Added to Queue (Position: " + queue.size() + ")");
     }
 
     public Service remove() {
@@ -35,6 +35,10 @@ public class ServiceQueue {
             count++;
         }
         System.out.println("  Total: " + queue.size());
+    }
+
+    public Service[] toArray() {
+        return queue.toArray(new Service[0]);
     }
 
     public int size() { return queue.size(); }

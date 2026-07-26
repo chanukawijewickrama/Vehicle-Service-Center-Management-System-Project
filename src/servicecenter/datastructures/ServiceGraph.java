@@ -77,4 +77,7 @@ public class ServiceGraph {
             System.out.println("    " + v + " -> " + graph.get(v));
         }
     }
+
+    public int getVertexCount() { return graph.size(); }
+    public Set<String> getVertices() { return graph.keySet(); }
 }

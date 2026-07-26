@@ -11,7 +11,7 @@ public class UndoStack {
 
     public void push(String action) {
         undo.push(action);
-        System.out.println("  📝 Saved: " + action);
+        // System.out.println("  📝 Saved: " + action);
     }
 
     public void undo() {

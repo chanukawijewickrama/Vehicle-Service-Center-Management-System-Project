@@ -104,6 +104,7 @@ public class ServiceStation {
         }
     }
 
+    // ===== 1. Register Vehicle (SUPER CLEAN) =====
     void registerVehicle() {
         System.out.println("\n╔══════════════════════════════════════╗");
         System.out.println("║  🚗 REGISTER VEHICLE               ║");
@@ -136,16 +137,17 @@ public class ServiceStation {
 
         Vehicle v = new Vehicle(num, vehicleTypes[t - 1], model, engine, owner, phone);
 
+        // Add to all data structures
         vehicles.add(v);
         bst.insert(v);
         avl.insert(v);
         hashTable.put(v);
         undoStack.push("Registered: " + num);
 
-        System.out.println("  ✅ Vehicle Registered!");
-        System.out.println("  📊 Added to: Linked List, BST, AVL, Hash Table, Stack");
+        System.out.println("\n  ✅ Vehicle Registered Successfully!");
     }
 
+    // ===== 2. Register Customer =====
     void registerCustomer() {
         System.out.println("\n╔══════════════════════════════════════╗");
         System.out.println("║  👤 REGISTER CUSTOMER              ║");
@@ -154,7 +156,6 @@ public class ServiceStation {
         System.out.print("  ID: ");
         String id = sc.nextLine();
 
-        // Set ADT - duplicate check (Task 2)
         if (customerIds.contains(id)) {
             System.out.println("  ❌ ID already exists! (Set ADT - Task 2)");
             return;
@@ -171,10 +172,10 @@ public class ServiceStation {
         customerIds.add(id);
         undoStack.push("Registered customer: " + id);
 
-        System.out.println("  ✅ Customer Registered!");
-        System.out.println("  📊 Set ADT (Task 2): Duplicate prevented");
+        System.out.println("\n  ✅ Customer Registered Successfully!");
     }
 
+    // ===== 3. Book Service (Queue - Task 1) =====
     void bookService() {
         System.out.println("\n╔══════════════════════════════════════╗");
         System.out.println("║  🔧 BOOK SERVICE (Queue - Task 1)  ║");
@@ -202,17 +203,18 @@ public class ServiceStation {
         serviceQueue.add(s);
         undoStack.push("Booked: " + id);
 
-        System.out.println("  ✅ Service Booked!");
-        System.out.println("  📊 Queue (Task 1): FIFO - Position " + serviceQueue.size());
+        System.out.println("\n  ✅ Service Booked Successfully!");
+        System.out.println("  📊 Queue Position: " + serviceQueue.size());
     }
 
+    // ===== 4. Process Service (Queue - Task 1) =====
     void processService() {
         System.out.println("\n╔══════════════════════════════════════╗");
         System.out.println("║  ⚙️ PROCESS SERVICE (Queue - Task 1)║");
         System.out.println("╚══════════════════════════════════════╝");
 
         if (serviceQueue.isEmpty()) {
-            System.out.println("  ❌ No services!");
+            System.out.println("  ❌ No services in queue!");
             return;
         }
 
@@ -221,20 +223,26 @@ public class ServiceStation {
             s.setCompleted(true);
             completedServices.add(s);
             undoStack.push("Processed: " + s.getServiceId());
-            System.out.println("  ✅ Service Completed!");
-            System.out.println("    ID: " + s.getServiceId());
-            System.out.println("    Type: " + s.getServiceType());
-            System.out.println("    Cost: Rs." + s.getCost());
-            System.out.println("  📊 Queue: " + serviceQueue.size() + " remaining");
+
+            System.out.println("\n  ┌─────────────────────────────────────┐");
+            System.out.println("  │  SERVICE COMPLETED                  │");
+            System.out.println("  ├─────────────────────────────────────┤");
+            System.out.println("  │  ID   : " + s.getServiceId());
+            System.out.println("  │  Type : " + s.getServiceType());
+            System.out.println("  │  Cost : Rs." + s.getCost());
+            System.out.println("  └─────────────────────────────────────┘");
+            System.out.println("\n  ✅ Service Processed Successfully!");
+            System.out.println("  📊 Remaining in Queue: " + serviceQueue.size());
         }
     }
 
+    // ===== 5. View All Services =====
     void viewServices() {
         System.out.println("\n╔══════════════════════════════════════╗");
         System.out.println("║  📋 ALL SERVICES                    ║");
         System.out.println("╚══════════════════════════════════════╝");
 
-        System.out.println("\n  COMPLETED (Linked List - Task 1):");
+        System.out.println("\n  COMPLETED SERVICES:");
         if (completedServices.isEmpty()) {
             System.out.println("    None");
         } else {
@@ -243,7 +251,7 @@ public class ServiceStation {
             }
         }
 
-        System.out.println("\n  PENDING (Queue - Task 1):");
+        System.out.println("\n  PENDING SERVICES (Queue - Task 1):");
         serviceQueue.display();
 
         double total = 0;
@@ -253,6 +261,7 @@ public class ServiceStation {
         System.out.println("\n  💰 Total Revenue: Rs." + total);
     }
 
+    // ===== 6. Generate Bill =====
     void generateBill() {
         System.out.println("\n╔══════════════════════════════════════╗");
         System.out.println("║  🧾 GENERATE BILL                  ║");
@@ -265,7 +274,7 @@ public class ServiceStation {
         int idx = Search.linearSearch(vArr, num);
 
         if (idx == -1) {
-            System.out.println("  ❌ Not found! (Linear Search - Task 3)");
+            System.out.println("  ❌ Vehicle not found! (Linear Search - Task 3)");
             return;
         }
 
@@ -276,7 +285,7 @@ public class ServiceStation {
         }
 
         if (list.isEmpty()) {
-            System.out.println("  ❌ No services!");
+            System.out.println("  ❌ No services found for this vehicle!");
             return;
         }
 
@@ -285,8 +294,8 @@ public class ServiceStation {
         System.out.println("  │  INVOICE                           │");
         System.out.println("  ├─────────────────────────────────────┤");
         System.out.println("  │  Vehicle: " + v.number);
-        System.out.println("  │  Model: " + v.model);
-        System.out.println("  │  Owner: " + v.ownerName);
+        System.out.println("  │  Model : " + v.model);
+        System.out.println("  │  Owner : " + v.ownerName);
         System.out.println("  ├─────────────────────────────────────┤");
 
         for (Service s : list) {
@@ -304,6 +313,10 @@ public class ServiceStation {
         System.out.println("  🚗 Thank You!");
     }
 
+    // ===== 7. Undo Last Action (Stack - Task 1) =====
+    // Already handled in menu
+
+    // ===== 8. Data Structure Demo (Task 1,2,5,6) =====
     void dsDemo() {
         System.out.println("\n╔══════════════════════════════════════╗");
         System.out.println("║  📊 DATA STRUCTURE DEMO             ║");
@@ -348,6 +361,7 @@ public class ServiceStation {
         System.out.println("  └─────────────────────────────────────┘");
     }
 
+    // ===== 9. Algorithm Demo (Task 3) =====
     void algoDemo() {
         System.out.println("\n╔══════════════════════════════════════╗");
         System.out.println("║  ⚡ ALGORITHM DEMO (Task 3)        ║");

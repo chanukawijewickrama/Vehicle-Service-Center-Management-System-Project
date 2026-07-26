@@ -22,6 +22,7 @@ public class VehicleLinkedList {
             temp.next = newNode;
         }
         size++;
+        // System.out.println("  ✅ Added to Linked List");
     }
 
     public boolean remove(String number) {
