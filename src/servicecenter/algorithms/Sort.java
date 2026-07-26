@@ -1,249 +1,125 @@
 package servicecenter.algorithms;
 
-import servicecenter.model.Vehicle;
+import servicecenter.model.Service;
 
 public class Sort {
 
-    // ===== Member 1 - Bubble Sort =====
-    public static void bubbleSort(Vehicle[] arr) {
-        if (arr == null || arr.length <= 1) {
-            return;
-        }
-
-        int n = arr.length;
-        for (int i = 0; i < n - 1; i++) {
-            boolean swapped = false;
-            for (int j = 0; j < n - i - 1; j++) {
-                if (arr[j] != null && arr[j + 1] != null) {
-                    if (arr[j].getVehicleNumber().compareTo(arr[j + 1].getVehicleNumber()) > 0) {
-                        swap(arr, j, j + 1);
-                        swapped = true;
-                    }
+    // Bubble Sort - by Cost (Member 1)
+    public static void bubbleSort(Service[] arr) {
+        for (int i = 0; i < arr.length - 1; i++) {
+            for (int j = 0; j < arr.length - i - 1; j++) {
+                if (arr[j].cost > arr[j + 1].cost) {
+                    Service temp = arr[j];
+                    arr[j] = arr[j + 1];
+                    arr[j + 1] = temp;
                 }
             }
-            if (!swapped) {
-                break;
-            }
         }
+        System.out.println("  ✅ Bubble Sort - Sorted by Cost");
     }
 
-    // ===== Member 2 - Selection Sort =====
-    public static void selectionSort(Vehicle[] arr) {
-        if (arr == null || arr.length <= 1) {
-            return;
-        }
-
-        int n = arr.length;
-        for (int i = 0; i < n - 1; i++) {
-            int minIdx = i;
-            for (int j = i + 1; j < n; j++) {
-                if (arr[j] != null && arr[minIdx] != null) {
-                    if (arr[j].getVehicleNumber().compareTo(arr[minIdx].getVehicleNumber()) < 0) {
-                        minIdx = j;
-                    }
-                }
+    // Selection Sort - by Date (Member 2)
+    public static void selectionSort(Service[] arr) {
+        for (int i = 0; i < arr.length - 1; i++) {
+            int min = i;
+            for (int j = i + 1; j < arr.length; j++) {
+                if (arr[j].date.before(arr[min].date)) min = j;
             }
-            if (minIdx != i) {
-                swap(arr, i, minIdx);
-            }
+            Service temp = arr[i];
+            arr[i] = arr[min];
+            arr[min] = temp;
         }
+        System.out.println("  ✅ Selection Sort - Sorted by Date");
     }
 
-    // ===== Member 3 - Insertion Sort =====
-    public static void insertionSort(Vehicle[] arr) {
-        if (arr == null || arr.length <= 1) {
-            return;
-        }
-
-        int n = arr.length;
-        for (int i = 1; i < n; i++) {
-            Vehicle key = arr[i];
-            if (key == null) continue;
-
+    // Insertion Sort - by Type (Member 3)
+    public static void insertionSort(Service[] arr) {
+        for (int i = 1; i < arr.length; i++) {
+            Service key = arr[i];
             int j = i - 1;
-            while (j >= 0 && arr[j] != null &&
-                    arr[j].getVehicleNumber().compareTo(key.getVehicleNumber()) > 0) {
+            while (j >= 0 && arr[j].type.compareTo(key.type) > 0) {
                 arr[j + 1] = arr[j];
                 j--;
             }
             arr[j + 1] = key;
         }
+        System.out.println("  ✅ Insertion Sort - Sorted by Type");
     }
 
-    // ===== Member 4 - Merge Sort =====
-    public static void mergeSort(Vehicle[] arr) {
-        if (arr == null || arr.length <= 1) {
-            return;
-        }
-        mergeSortRecursive(arr, 0, arr.length - 1);
+    // Merge Sort - by ID (Member 4)
+    public static void mergeSort(Service[] arr) {
+        mergeSortRec(arr, 0, arr.length - 1);
+        System.out.println("  ✅ Merge Sort - Sorted by ID");
     }
 
-    private static void mergeSortRecursive(Vehicle[] arr, int left, int right) {
-        if (left < right) {
-            int mid = left + (right - left) / 2;
-            mergeSortRecursive(arr, left, mid);
-            mergeSortRecursive(arr, mid + 1, right);
-            merge(arr, left, mid, right);
+    static void mergeSortRec(Service[] arr, int l, int r) {
+        if (l < r) {
+            int m = (l + r) / 2;
+            mergeSortRec(arr, l, m);
+            mergeSortRec(arr, m + 1, r);
+            merge(arr, l, m, r);
         }
     }
 
-    private static void merge(Vehicle[] arr, int left, int mid, int right) {
-        int n1 = mid - left + 1;
-        int n2 = right - mid;
-
-        Vehicle[] leftArr = new Vehicle[n1];
-        Vehicle[] rightArr = new Vehicle[n2];
-
-        for (int i = 0; i < n1; i++) {
-            leftArr[i] = arr[left + i];
-        }
-        for (int j = 0; j < n2; j++) {
-            rightArr[j] = arr[mid + 1 + j];
-        }
-
-        int i = 0, j = 0, k = left;
+    static void merge(Service[] arr, int l, int m, int r) {
+        int n1 = m - l + 1, n2 = r - m;
+        Service[] L = new Service[n1];
+        Service[] R = new Service[n2];
+        for (int i = 0; i < n1; i++) L[i] = arr[l + i];
+        for (int j = 0; j < n2; j++) R[j] = arr[m + 1 + j];
+        int i = 0, j = 0, k = l;
         while (i < n1 && j < n2) {
-            if (leftArr[i] == null) {
-                i++;
-                continue;
-            }
-            if (rightArr[j] == null) {
-                j++;
-                continue;
-            }
-            if (leftArr[i].getVehicleNumber().compareTo(rightArr[j].getVehicleNumber()) <= 0) {
-                arr[k] = leftArr[i];
-                i++;
-            } else {
-                arr[k] = rightArr[j];
-                j++;
-            }
-            k++;
+            if (L[i].id.compareTo(R[j].id) <= 0) arr[k++] = L[i++];
+            else arr[k++] = R[j++];
         }
-
-        while (i < n1) {
-            arr[k] = leftArr[i];
-            i++;
-            k++;
-        }
-
-        while (j < n2) {
-            arr[k] = rightArr[j];
-            j++;
-            k++;
-        }
+        while (i < n1) arr[k++] = L[i++];
+        while (j < n2) arr[k++] = R[j++];
     }
 
-    // ===== Member 5 - Quick Sort =====
-    public static void quickSort(Vehicle[] arr) {
-        if (arr == null || arr.length <= 1) {
-            return;
-        }
-        quickSortRecursive(arr, 0, arr.length - 1);
+    // Quick Sort - by Vehicle Number (Member 5)
+    public static void quickSort(Service[] arr) {
+        quickSortRec(arr, 0, arr.length - 1);
+        System.out.println("  ✅ Quick Sort - Sorted by Vehicle Number");
     }
 
-    private static void quickSortRecursive(Vehicle[] arr, int low, int high) {
+    static void quickSortRec(Service[] arr, int low, int high) {
         if (low < high) {
             int pi = partition(arr, low, high);
-            quickSortRecursive(arr, low, pi - 1);
-            quickSortRecursive(arr, pi + 1, high);
+            quickSortRec(arr, low, pi - 1);
+            quickSortRec(arr, pi + 1, high);
         }
     }
 
-    private static int partition(Vehicle[] arr, int low, int high) {
-        Vehicle pivot = arr[high];
-        if (pivot == null) {
-            return low;
-        }
-
+    static int partition(Service[] arr, int low, int high) {
+        Service pivot = arr[high];
         int i = low - 1;
         for (int j = low; j < high; j++) {
-            if (arr[j] != null &&
-                    arr[j].getVehicleNumber().compareTo(pivot.getVehicleNumber()) <= 0) {
+            if (arr[j].vehicleNumber.compareTo(pivot.vehicleNumber) <= 0) {
                 i++;
-                swap(arr, i, j);
+                Service temp = arr[i];
+                arr[i] = arr[j];
+                arr[j] = temp;
             }
         }
-        swap(arr, i + 1, high);
+        Service temp = arr[i + 1];
+        arr[i + 1] = arr[high];
+        arr[high] = temp;
         return i + 1;
     }
 
-    // ===== Helper Method =====
-    private static void swap(Vehicle[] arr, int i, int j) {
-        Vehicle temp = arr[i];
-        arr[i] = arr[j];
-        arr[j] = temp;
-    }
-
-    // ===== Performance Testing Methods =====
-    public static long getExecutionTime(Runnable sortMethod) {
-        long startTime = System.nanoTime();
-        sortMethod.run();
-        long endTime = System.nanoTime();
-        return endTime - startTime;
-    }
-
-    // ===== Compare all sorting servicecenter.algorithms =====
-    public static void compareSortingAlgorithms(Vehicle[] arr) {
-        if (arr == null || arr.length == 0) {
-            System.out.println("Array is empty. Cannot compare.");
-            return;
-        }
-
-        System.out.println("=== Sorting Algorithm Comparison ===");
-        System.out.println("Array size: " + arr.length);
-
-        // Create copies for each sort
-        Vehicle[] arr1 = arr.clone();
-        Vehicle[] arr2 = arr.clone();
-        Vehicle[] arr3 = arr.clone();
-        Vehicle[] arr4 = arr.clone();
-        Vehicle[] arr5 = arr.clone();
-
-        // Bubble Sort
-        long start = System.nanoTime();
-        bubbleSort(arr1);
-        long bubbleTime = System.nanoTime() - start;
-
-        // Selection Sort
-        start = System.nanoTime();
-        selectionSort(arr2);
-        long selectionTime = System.nanoTime() - start;
-
-        // Insertion Sort
-        start = System.nanoTime();
-        insertionSort(arr3);
-        long insertionTime = System.nanoTime() - start;
-
-        // Merge Sort
-        start = System.nanoTime();
-        mergeSort(arr4);
-        long mergeTime = System.nanoTime() - start;
-
-        // Quick Sort
-        start = System.nanoTime();
-        quickSort(arr5);
-        long quickTime = System.nanoTime() - start;
-
-        System.out.println("\n=== Results ===");
-        System.out.printf("Bubble Sort    : %12d ns\n", bubbleTime);
-        System.out.printf("Selection Sort : %12d ns\n", selectionTime);
-        System.out.printf("Insertion Sort : %12d ns\n", insertionTime);
-        System.out.printf("Merge Sort     : %12d ns\n", mergeTime);
-        System.out.printf("Quick Sort     : %12d ns\n", quickTime);
-
-        // Find fastest
-        long[] times = {bubbleTime, selectionTime, insertionTime, mergeTime, quickTime};
-        String[] names = {"Bubble Sort", "Selection Sort", "Insertion Sort", "Merge Sort", "Quick Sort"};
-        long minTime = Long.MAX_VALUE;
-        int minIndex = 0;
-
-        for (int i = 0; i < times.length; i++) {
-            if (times[i] < minTime) {
-                minTime = times[i];
-                minIndex = i;
-            }
-        }
-        System.out.println("\nFastest Algorithm: " + names[minIndex] + " (" + minTime + " ns)");
+    public static void showComplexity() {
+        System.out.println("\n  ┌─────────────────────────────────────────────────────┐");
+        System.out.println("  │  COMPLEXITY ANALYSIS (Task 4)                      │");
+        System.out.println("  ├─────────────────────────────────────────────────────┤");
+        System.out.println("  │  Bubble Sort    : O(n²)    Space: O(1)            │");
+        System.out.println("  │  Selection Sort : O(n²)    Space: O(1)            │");
+        System.out.println("  │  Insertion Sort : O(n²)    Space: O(1)            │");
+        System.out.println("  │  Merge Sort     : O(n log n) Space: O(n)          │");
+        System.out.println("  │  Quick Sort     : O(n log n) Space: O(log n)      │");
+        System.out.println("  │  Linear Search  : O(n)      Space: O(1)           │");
+        System.out.println("  │  BST Operations : O(log n)  Space: O(n)           │");
+        System.out.println("  │  AVL Operations : O(log n)  Space: O(n)           │");
+        System.out.println("  │  Hash Table     : O(1)      Space: O(n)           │");
+        System.out.println("  └─────────────────────────────────────────────────────┘");
     }
 }

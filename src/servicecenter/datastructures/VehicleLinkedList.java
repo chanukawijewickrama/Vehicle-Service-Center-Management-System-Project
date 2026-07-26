@@ -3,156 +3,80 @@ package servicecenter.datastructures;
 import servicecenter.model.Vehicle;
 
 public class VehicleLinkedList {
-    private Node head;
-    private int size;
+    Node head;
+    int size;
 
-    // Inner Node class
-    private static class Node {
+    class Node {
         Vehicle data;
         Node next;
-
-        Node(Vehicle data) {
-            this.data = data;
-            this.next = null;
-        }
+        Node(Vehicle data) { this.data = data; }
     }
 
-    // Constructor
-    public VehicleLinkedList() {
-        head = null;
-        size = 0;
-    }
-
-    // Add vehicle at the end
-    public void add(Vehicle vehicle) {
-        Node newNode = new Node(vehicle);
+    public void add(Vehicle v) {
+        Node newNode = new Node(v);
         if (head == null) {
             head = newNode;
         } else {
-            Node current = head;
-            while (current.next != null) {
-                current = current.next;
-            }
-            current.next = newNode;
+            Node temp = head;
+            while (temp.next != null) temp = temp.next;
+            temp.next = newNode;
         }
         size++;
     }
 
-    // Add vehicle at specific position
-    public void add(int index, Vehicle vehicle) {
-        if (index < 0 || index > size) {
-            throw new IndexOutOfBoundsException("Invalid index");
-        }
-
-        Node newNode = new Node(vehicle);
-        if (index == 0) {
-            newNode.next = head;
-            head = newNode;
-        } else {
-            Node current = head;
-            for (int i = 0; i < index - 1; i++) {
-                current = current.next;
-            }
-            newNode.next = current.next;
-            current.next = newNode;
-        }
-        size++;
-    }
-
-    // Remove vehicle by vehicle number
-    public boolean remove(String vehicleNumber) {
-        if (head == null) {
-            return false;
-        }
-
-        // If head needs to be removed
-        if (head.data.getVehicleNumber().equals(vehicleNumber)) {
+    public boolean remove(String number) {
+        if (head == null) return false;
+        if (head.data.number.equals(number)) {
             head = head.next;
             size--;
             return true;
         }
-
-        Node current = head;
-        while (current.next != null && !current.next.data.getVehicleNumber().equals(vehicleNumber)) {
-            current = current.next;
+        Node temp = head;
+        while (temp.next != null && !temp.next.data.number.equals(number)) {
+            temp = temp.next;
         }
-
-        if (current.next == null) {
-            return false;
-        }
-
-        current.next = current.next.next;
+        if (temp.next == null) return false;
+        temp.next = temp.next.next;
         size--;
         return true;
     }
 
-    // Search vehicle by vehicle number
-    public Vehicle search(String vehicleNumber) {
-        Node current = head;
-        while (current != null) {
-            if (current.data.getVehicleNumber().equals(vehicleNumber)) {
-                return current.data;
-            }
-            current = current.next;
+    public Vehicle search(String number) {
+        Node temp = head;
+        while (temp != null) {
+            if (temp.data.number.equals(number)) return temp.data;
+            temp = temp.next;
         }
         return null;
     }
 
-    // Get vehicle at specific index
-    public Vehicle get(int index) {
-        if (index < 0 || index >= size) {
-            throw new IndexOutOfBoundsException("Invalid index");
-        }
-
-        Node current = head;
-        for (int i = 0; i < index; i++) {
-            current = current.next;
-        }
-        return current.data;
-    }
-
-    // Display all vehicles
-    public void displayAll() {
+    public void display() {
         if (head == null) {
-            System.out.println("No vehicles in the list.");
+            System.out.println("  No vehicles");
             return;
         }
-
-        Node current = head;
+        Node temp = head;
         int count = 1;
-        while (current != null) {
-            System.out.println(count + ". " + current.data);
-            current = current.next;
+        while (temp != null) {
+            System.out.println("  " + count + ". " + temp.data);
+            temp = temp.next;
             count++;
         }
+        System.out.println("  Total: " + size);
     }
 
-    // Convert to array for sorting
     public Vehicle[] toArray() {
-        Vehicle[] array = new Vehicle[size];
-        Node current = head;
+        Vehicle[] arr = new Vehicle[size];
+        Node temp = head;
         int i = 0;
-        while (current != null) {
-            array[i] = current.data;
-            current = current.next;
+        while (temp != null) {
+            arr[i] = temp.data;
+            temp = temp.next;
             i++;
         }
-        return array;
+        return arr;
     }
 
-    // Get size
-    public int size() {
-        return size;
-    }
-
-    // Check if empty
-    public boolean isEmpty() {
-        return size == 0;
-    }
-
-    // Clear the list
-    public void clear() {
-        head = null;
-        size = 0;
-    }
+    public int size() { return size; }
+    public boolean isEmpty() { return size == 0; }
 }
