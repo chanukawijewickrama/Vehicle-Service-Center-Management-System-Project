@@ -21,7 +21,6 @@ public class Sort {
                     }
                 }
             }
-            // If no swapping occurred, array is sorted
             if (!swapped) {
                 break;
             }
@@ -184,7 +183,7 @@ public class Sort {
         return endTime - startTime;
     }
 
-    // Compare all sorting algorithms
+    // ===== Compare all sorting servicecenter.algorithms =====
     public static void compareSortingAlgorithms(Vehicle[] arr) {
         if (arr == null || arr.length == 0) {
             System.out.println("Array is empty. Cannot compare.");
