@@ -1,12 +1,12 @@
 package servicecenter.model;
 
 public class Vehicle {
-    String number;
-    String type;          // Car, Van, Bus, Lorry, Cab, SUV
-    String model;
-    String engineCapacity;  // Engine Number වෙනුවට Engine Capacity
-    String fuelType;        // Petrol / Diesel
-    String ownerName;
+    public String number;
+    public String type;          // Car, Van, Bus, Lorry, Cab, SUV
+    public String model;
+    public String engineCapacity;  // Engine Number වෙනුවට Engine Capacity
+    public String fuelType;        // Petrol / Diesel
+    public String ownerName;
     String ownerPhone;
 
     public Vehicle(String number, String type, String model, String engineCapacity,
