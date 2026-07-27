@@ -1,5 +1,3 @@
-package servicecenter;
-
 import servicecenter.manager.ServiceStation;
 
 public class Main {
