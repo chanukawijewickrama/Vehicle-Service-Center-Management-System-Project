@@ -21,21 +21,13 @@ public class ServiceStation {
     String[] vehicleTypes = {"Car", "Van", "Bus", "Lorry", "Cab", "SUV"};
 
     // Vehicle Type based pricing
-    // Rows: Services, Columns: Vehicle Types (Car, Van, Bus, Lorry, Cab, SUV)
     double[][] servicePrices = {
-            // Full Service
             {8000, 10000, 15000, 12000, 9000, 11000},
-            // Body Wash
             {2000, 2500, 3500, 3000, 2200, 2800},
-            // Interior Clean
             {3000, 3500, 5000, 4500, 3200, 4000},
-            // Oil & Filter Change
             {5000, 6000, 9000, 7500, 5500, 6500},
-            // Wheel Alignment
             {2500, 3000, 4500, 4000, 2800, 3500},
-            // Petrol Engine Tune-up
             {7000, 8000, 12000, 10000, 7500, 9000},
-            // Vehicle Inspection Report
             {3000, 3500, 5000, 4500, 3200, 4000}
     };
 
@@ -99,6 +91,7 @@ public class ServiceStation {
         System.out.println("  Vehicle Types: " + String.join(", ", vehicleTypes));
         System.out.println("  📱 Customer identification: Phone Number");
         System.out.println("  🔧 Services: " + services.length + " available");
+        System.out.println("  ↩️ Undo available inside Book Service (press 'u')");
     }
 
     public void displayMenu() {
@@ -111,9 +104,8 @@ public class ServiceStation {
             System.out.println("║  3. Process Service (Queue)        ║");
             System.out.println("║  4. View All Services              ║");
             System.out.println("║  5. Generate Bill                  ║");
-            System.out.println("║  6. Undo Last Action (Stack)       ║");
-            System.out.println("║  7. View All Customers             ║");
-            System.out.println("║  8. Exit                          ║");
+            System.out.println("║  6. View All Customers             ║");
+            System.out.println("║  7. Exit                          ║");
             System.out.println("╚══════════════════════════════════════╝");
             System.out.print("  Choose: ");
 
@@ -126,13 +118,12 @@ public class ServiceStation {
                 case 3: processService(); break;
                 case 4: viewServices(); break;
                 case 5: generateBill(); break;
-                case 6: undoStack.undo(); break;
-                case 7: viewAllCustomers(); break;
-                case 8:
+                case 6: viewAllCustomers(); break;
+                case 7:
                     System.out.println("  🚗 Thank you! Goodbye!");
                     return;
                 default:
-                    System.out.println("  ❌ Invalid choice! Please enter 1-8");
+                    System.out.println("  ❌ Invalid choice! Please enter 1-7");
             }
         }
     }
@@ -160,7 +151,7 @@ public class ServiceStation {
         for (int i = 0; i < vehicleTypes.length; i++) {
             if (vehicleTypes[i].equals(type)) return i;
         }
-        return 0; // Default to Car
+        return 0;
     }
 
     // ===== Helper: Get Vehicle Type Name =====
@@ -185,12 +176,16 @@ public class ServiceStation {
     void displayCurrentSelection(List<String> selectedServices, List<Double> selectedCosts, double totalCost) {
         System.out.println("\n  📌 Current Selection:");
         System.out.println("  ┌─────────────────────────────────────────────────────┐");
-        for (int i = 0; i < selectedServices.size(); i++) {
-            System.out.printf("  │  %d. %-27s Rs.%-8.2f│%n",
-                    (i + 1), selectedServices.get(i), selectedCosts.get(i));
+        if (selectedServices.isEmpty()) {
+            System.out.println("  │  No services selected yet                        │");
+        } else {
+            for (int i = 0; i < selectedServices.size(); i++) {
+                System.out.printf("  │  %d. %-27s Rs.%-8.2f│%n",
+                        (i + 1), selectedServices.get(i), selectedCosts.get(i));
+            }
+            System.out.println("  ├─────────────────────────────────────────────────────┤");
+            System.out.printf("  │  TOTAL                            Rs.%-8.2f│%n", totalCost);
         }
-        System.out.println("  ├─────────────────────────────────────────────────────┤");
-        System.out.printf("  │  TOTAL                            Rs.%-8.2f│%n", totalCost);
         System.out.println("  └─────────────────────────────────────────────────────┘");
     }
 
@@ -268,7 +263,7 @@ public class ServiceStation {
         System.out.println("  └─────────────────────────────────────┘");
     }
 
-    // ===== 2. Book Service (With Multiple Selection) =====
+    // ===== 2. Book Service (With Multiple Selection + Undo) =====
     void bookService() {
         System.out.println("\n╔══════════════════════════════════════╗");
         System.out.println("║  🔧 BOOK SERVICE (Queue - Task 1)  ║");
@@ -324,7 +319,7 @@ public class ServiceStation {
         System.out.println("  │  Owner  : " + selectedVehicle.ownerName);
         System.out.println("  └─────────────────────────────────────────────┘");
 
-        // Multiple Service Selection
+        // Multiple Service Selection with Undo
         List<String> selectedServices = new ArrayList<>();
         List<Double> selectedCosts = new ArrayList<>();
         double totalCost = 0;
@@ -336,34 +331,62 @@ public class ServiceStation {
         String serviceIdBase = "S" + String.format("%03d", (serviceQueue.size() + completedServices.size() + 1));
 
         while (addingMore) {
-            System.out.print("\n  Select Service Number (1-" + services.length + "): ");
-            int choice = sc.nextInt();
-            sc.nextLine();
+            System.out.println("\n  ┌─────────────────────────────────────────────────────┐");
+            System.out.println("  │  Commands:                                         │");
+            System.out.println("  │    [1-" + services.length + "] - Select Service    │");
+            System.out.println("  │    [u] - Undo Last Added Service                  │");
+            System.out.println("  │    [d] - Done / Finish Selection                  │");
+            System.out.println("  └─────────────────────────────────────────────────────┘");
+            System.out.print("  Enter command: ");
+            String input = sc.nextLine().trim().toLowerCase();
 
-            if (choice < 1 || choice > services.length) {
-                System.out.println("  ❌ Invalid choice! Please select 1-" + services.length);
+            // ===== UNDO COMMAND =====
+            if (input.equals("u")) {
+                if (selectedServices.isEmpty()) {
+                    System.out.println("  ⚠️ No services to undo!");
+                } else {
+                    String removed = selectedServices.remove(selectedServices.size() - 1);
+                    double removedCost = selectedCosts.remove(selectedCosts.size() - 1);
+                    totalCost -= removedCost;
+                    System.out.println("  ↩️ Undo: Removed " + removed + " (Rs." + removedCost + ")");
+                    displayCurrentSelection(selectedServices, selectedCosts, totalCost);
+                }
                 continue;
             }
 
-            // Check if already selected
-            if (selectedServices.contains(services[choice - 1])) {
-                System.out.println("  ⚠️ Service already selected! Choose another.");
-                continue;
-            }
-
-            double price = servicePrices[choice - 1][vehicleTypeIndex];
-            selectedServices.add(services[choice - 1]);
-            selectedCosts.add(price);
-            totalCost += price;
-
-            System.out.println("  ✅ Added: " + services[choice - 1] + " - Rs." + price);
-
-            displayCurrentSelection(selectedServices, selectedCosts, totalCost);
-
-            System.out.print("\n  Add another service? (y/n): ");
-            String more = sc.nextLine().toLowerCase();
-            if (!more.equals("y") && !more.equals("yes")) {
+            // ===== DONE COMMAND =====
+            if (input.equals("d")) {
+                if (selectedServices.isEmpty()) {
+                    System.out.println("  ⚠️ No services selected! Please select at least one.");
+                    continue;
+                }
                 addingMore = false;
+                break;
+            }
+
+            // ===== SELECT SERVICE =====
+            try {
+                int choice = Integer.parseInt(input);
+                if (choice < 1 || choice > services.length) {
+                    System.out.println("  ❌ Invalid choice! Please select 1-" + services.length);
+                    continue;
+                }
+
+                if (selectedServices.contains(services[choice - 1])) {
+                    System.out.println("  ⚠️ Service already selected! Choose another.");
+                    continue;
+                }
+
+                double price = servicePrices[choice - 1][vehicleTypeIndex];
+                selectedServices.add(services[choice - 1]);
+                selectedCosts.add(price);
+                totalCost += price;
+
+                System.out.println("  ✅ Added: " + services[choice - 1] + " - Rs." + price);
+                displayCurrentSelection(selectedServices, selectedCosts, totalCost);
+
+            } catch (NumberFormatException e) {
+                System.out.println("  ❌ Invalid command! Use numbers (1-" + services.length + "), 'u' for undo, or 'd' for done");
             }
         }
 
