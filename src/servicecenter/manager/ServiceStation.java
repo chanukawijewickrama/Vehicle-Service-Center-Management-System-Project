@@ -8,8 +8,36 @@ import java.util.*;
 
 public class ServiceStation {
     // Arrays (Task 1)
-    String[] categories = {"Oil Change", "Tune-up", "Brake Service", "Engine Repair", "Tire Replacement"};
+    String[] services = {
+            "Full Service",
+            "Body Wash",
+            "Interior Clean",
+            "Oil & Filter Change",
+            "Wheel Alignment",
+            "Petrol Engine Tune-up",
+            "Vehicle Inspection Report"
+    };
+
     String[] vehicleTypes = {"Car", "Van", "Bus", "Lorry", "Cab", "SUV"};
+
+    // Vehicle Type based pricing
+    // Rows: Services, Columns: Vehicle Types (Car, Van, Bus, Lorry, Cab, SUV)
+    double[][] servicePrices = {
+            // Full Service
+            {8000, 10000, 15000, 12000, 9000, 11000},
+            // Body Wash
+            {2000, 2500, 3500, 3000, 2200, 2800},
+            // Interior Clean
+            {3000, 3500, 5000, 4500, 3200, 4000},
+            // Oil & Filter Change
+            {5000, 6000, 9000, 7500, 5500, 6500},
+            // Wheel Alignment
+            {2500, 3000, 4500, 4000, 2800, 3500},
+            // Petrol Engine Tune-up
+            {7000, 8000, 12000, 10000, 7500, 9000},
+            // Vehicle Inspection Report
+            {3000, 3500, 5000, 4500, 3200, 4000}
+    };
 
     // Data Structures
     VehicleLinkedList vehicles = new VehicleLinkedList();
@@ -20,7 +48,7 @@ public class ServiceStation {
     VehicleHashTable hashTable = new VehicleHashTable();
     ServiceGraph graph = new ServiceGraph();
 
-    // Set ADT (Task 2) - for customer phone numbers
+    // Set ADT (Task 2)
     Set<String> customerPhoneSet = new HashSet<>();
 
     // Collections
@@ -54,24 +82,23 @@ public class ServiceStation {
         hashTable.put(v2);
         hashTable.put(v3);
 
-        // Sample customers
         customers.add(new Customer("John", "0712345678", "Colombo"));
         customers.add(new Customer("Jane", "0723456789", "Kandy"));
         customerPhoneSet.add("0712345678");
         customerPhoneSet.add("0723456789");
 
-        Service s1 = new Service("S001", "ABC-1234", "Oil Change", new Date(), 5000);
-        Service s2 = new Service("S002", "DEF-5678", "Tune-up", new Date(), 8000);
-        Service s3 = new Service("S003", "ABC-1234", "Brake Service", new Date(), 6000);
+        Service s1 = new Service("S001", "ABC-1234", "Oil & Filter Change", new Date(), 5000);
+        Service s2 = new Service("S002", "DEF-5678", "Full Service", new Date(), 8000);
         serviceQueue.add(s1);
         serviceQueue.add(s2);
-        serviceQueue.add(s3);
 
         System.out.println("\n╔══════════════════════════════════════╗");
         System.out.println("║  🚗 VEHICLE SERVICE STATION       ║");
         System.out.println("╚══════════════════════════════════════╝");
         System.out.println("  System Ready!");
+        System.out.println("  Vehicle Types: " + String.join(", ", vehicleTypes));
         System.out.println("  📱 Customer identification: Phone Number");
+        System.out.println("  🔧 Services: " + services.length + " available");
     }
 
     public void displayMenu() {
@@ -128,7 +155,46 @@ public class ServiceStation {
         return result;
     }
 
-    // ===== 1. Register Vehicle (Uses: Arrays, Linked List, BST, AVL, Hash Table, Stack) =====
+    // ===== Helper: Get Vehicle Type Index =====
+    int getVehicleTypeIndex(String type) {
+        for (int i = 0; i < vehicleTypes.length; i++) {
+            if (vehicleTypes[i].equals(type)) return i;
+        }
+        return 0; // Default to Car
+    }
+
+    // ===== Helper: Get Vehicle Type Name =====
+    String getVehicleTypeName(int index) {
+        return vehicleTypes[index];
+    }
+
+    // ===== Helper: Display Service Menu =====
+    void displayServiceMenu(int vehicleTypeIndex) {
+        System.out.println("  ┌─────────────────────────────────────────────────────────────────────┐");
+        System.out.printf("  │  %-3s %-27s %-15s %-15s│%n", "No", "Service Type", "Price", "Vehicle Type");
+        System.out.println("  ├─────────────────────────────────────────────────────────────────────┤");
+        for (int i = 0; i < services.length; i++) {
+            double price = servicePrices[i][vehicleTypeIndex];
+            System.out.printf("  │  %-3d %-27s Rs.%-11.2f %-15s│%n",
+                    (i + 1), services[i], price, getVehicleTypeName(vehicleTypeIndex));
+        }
+        System.out.println("  └─────────────────────────────────────────────────────────────────────┘");
+    }
+
+    // ===== Helper: Display Current Selection =====
+    void displayCurrentSelection(List<String> selectedServices, List<Double> selectedCosts, double totalCost) {
+        System.out.println("\n  📌 Current Selection:");
+        System.out.println("  ┌─────────────────────────────────────────────────────┐");
+        for (int i = 0; i < selectedServices.size(); i++) {
+            System.out.printf("  │  %d. %-27s Rs.%-8.2f│%n",
+                    (i + 1), selectedServices.get(i), selectedCosts.get(i));
+        }
+        System.out.println("  ├─────────────────────────────────────────────────────┤");
+        System.out.printf("  │  TOTAL                            Rs.%-8.2f│%n", totalCost);
+        System.out.println("  └─────────────────────────────────────────────────────┘");
+    }
+
+    // ===== 1. Register Vehicle =====
     void registerVehicle() {
         System.out.println("\n╔══════════════════════════════════════╗");
         System.out.println("║  🚗 REGISTER VEHICLE               ║");
@@ -155,15 +221,14 @@ public class ServiceStation {
             System.out.print("  Enter Address: ");
             String address = sc.nextLine();
             customers.add(new Customer(ownerName, phone, address));
-            customerPhoneSet.add(phone);  // Set ADT (Task 2)
+            customerPhoneSet.add(phone);
             System.out.println("  ✅ Customer Registered!");
         } else {
             ownerName = customer.name;
             System.out.println("  ℹ️ Existing Customer: " + ownerName);
         }
 
-        // Array (Task 1) - Vehicle Types
-        System.out.println("\n  Vehicle Types (Array - Task 1):");
+        System.out.println("\n  Vehicle Types:");
         for (int i = 0; i < vehicleTypes.length; i++) {
             System.out.println("    " + (i + 1) + ". " + vehicleTypes[i]);
         }
@@ -186,12 +251,11 @@ public class ServiceStation {
 
         Vehicle v = new Vehicle(num, vehicleTypes[t - 1], model, engine, fuel, ownerName, phone);
 
-        // Add to all data structures
-        vehicles.add(v);           // Linked List (Task 1)
-        bst.insert(v);            // BST (Task 5)
-        avl.insert(v);            // AVL Tree (Task 5)
-        hashTable.put(v);         // Hash Table (Task 2)
-        undoStack.push("Registered: " + num);  // Stack (Task 1)
+        vehicles.add(v);
+        bst.insert(v);
+        avl.insert(v);
+        hashTable.put(v);
+        undoStack.push("Registered: " + num);
 
         System.out.println("\n  ✅ Vehicle Registered!");
         System.out.println("  ┌─────────────────────────────────────┐");
@@ -202,10 +266,9 @@ public class ServiceStation {
         System.out.println("  │  Fuel   : " + fuel);
         System.out.println("  │  Owner  : " + ownerName);
         System.out.println("  └─────────────────────────────────────┘");
-        System.out.println("  📊 Stored in: Linked List, BST, AVL, Hash Table");
     }
 
-    // ===== 2. Book Service (Uses: Queue - Task 1, Array - Task 1) =====
+    // ===== 2. Book Service (With Multiple Selection) =====
     void bookService() {
         System.out.println("\n╔══════════════════════════════════════╗");
         System.out.println("║  🔧 BOOK SERVICE (Queue - Task 1)  ║");
@@ -220,44 +283,147 @@ public class ServiceStation {
             return;
         }
 
+        System.out.println("\n  👤 Customer Details:");
+        System.out.println("  ┌─────────────────────────────────────┐");
+        System.out.println("  │  Name    : " + customer.name);
+        System.out.println("  │  Phone   : " + customer.phone);
+        System.out.println("  │  Address : " + customer.address);
+        System.out.println("  └─────────────────────────────────────┘");
+
         List<Vehicle> customerVehicles = getVehiclesByPhone(phone);
         if (customerVehicles.isEmpty()) {
-            System.out.println("  ❌ No vehicles found!");
+            System.out.println("  ❌ No vehicles found for this customer!");
             return;
         }
 
-        System.out.println("\n  Your Vehicles:");
+        System.out.println("\n  🚗 Your Vehicles:");
+        System.out.println("  ┌─────────────────────────────────────────────────────────┐");
+        System.out.printf("  │  %-3s %-10s %-15s %-10s %-10s│%n", "No", "Number", "Model", "Type", "Fuel");
+        System.out.println("  ├─────────────────────────────────────────────────────────┤");
         for (int i = 0; i < customerVehicles.size(); i++) {
             Vehicle v = customerVehicles.get(i);
-            System.out.println("    " + (i + 1) + ". " + v.number + " | " + v.model);
+            System.out.printf("  │  %-3d %-10s %-15s %-10s %-10s│%n",
+                    (i + 1), v.number, v.model, v.type, v.fuelType);
         }
-        System.out.print("  Select Vehicle: ");
+        System.out.println("  └─────────────────────────────────────────────────────────┘");
+
+        System.out.print("  Select Vehicle (1-" + customerVehicles.size() + "): ");
         int vc = sc.nextInt();
         sc.nextLine();
 
-        System.out.print("  Service ID: ");
-        String id = sc.nextLine();
+        Vehicle selectedVehicle = customerVehicles.get(vc - 1);
+        int vehicleTypeIndex = getVehicleTypeIndex(selectedVehicle.type);
 
-        // Array (Task 1) - Service Categories
-        System.out.println("\n  Service Categories (Array - Task 1):");
-        for (int i = 0; i < categories.length; i++) {
-            System.out.println("    " + (i + 1) + ". " + categories[i]);
+        System.out.println("\n  ✅ Selected Vehicle:");
+        System.out.println("  ┌─────────────────────────────────────────────┐");
+        System.out.println("  │  Number : " + selectedVehicle.number);
+        System.out.println("  │  Type   : " + selectedVehicle.type);
+        System.out.println("  │  Model  : " + selectedVehicle.model);
+        System.out.println("  │  Engine : " + selectedVehicle.engineCapacity);
+        System.out.println("  │  Fuel   : " + selectedVehicle.fuelType);
+        System.out.println("  │  Owner  : " + selectedVehicle.ownerName);
+        System.out.println("  └─────────────────────────────────────────────┘");
+
+        // Multiple Service Selection
+        List<String> selectedServices = new ArrayList<>();
+        List<Double> selectedCosts = new ArrayList<>();
+        double totalCost = 0;
+
+        System.out.println("\n  📋 Available Services:");
+        displayServiceMenu(vehicleTypeIndex);
+
+        boolean addingMore = true;
+        String serviceIdBase = "S" + String.format("%03d", (serviceQueue.size() + completedServices.size() + 1));
+
+        while (addingMore) {
+            System.out.print("\n  Select Service Number (1-" + services.length + "): ");
+            int choice = sc.nextInt();
+            sc.nextLine();
+
+            if (choice < 1 || choice > services.length) {
+                System.out.println("  ❌ Invalid choice! Please select 1-" + services.length);
+                continue;
+            }
+
+            // Check if already selected
+            if (selectedServices.contains(services[choice - 1])) {
+                System.out.println("  ⚠️ Service already selected! Choose another.");
+                continue;
+            }
+
+            double price = servicePrices[choice - 1][vehicleTypeIndex];
+            selectedServices.add(services[choice - 1]);
+            selectedCosts.add(price);
+            totalCost += price;
+
+            System.out.println("  ✅ Added: " + services[choice - 1] + " - Rs." + price);
+
+            displayCurrentSelection(selectedServices, selectedCosts, totalCost);
+
+            System.out.print("\n  Add another service? (y/n): ");
+            String more = sc.nextLine().toLowerCase();
+            if (!more.equals("y") && !more.equals("yes")) {
+                addingMore = false;
+            }
         }
-        System.out.print("  Select (1-" + categories.length + "): ");
-        int c = sc.nextInt();
-        sc.nextLine();
 
-        Service s = new Service(id, customerVehicles.get(vc - 1).number,
-                categories[c - 1], new Date(), 5000 + (c - 1) * 1500);
+        // Final Preview Before Confirmation
+        System.out.println("\n  ╔═══════════════════════════════════════════════════════╗");
+        System.out.println("  ║  📋 BOOKING PREVIEW                                   ║");
+        System.out.println("  ╠═══════════════════════════════════════════════════════╣");
+        System.out.println("  ║  Customer  : " + customer.name);
+        System.out.println("  ║  Vehicle   : " + selectedVehicle.number + " (" + selectedVehicle.model + ")");
+        System.out.println("  ║  Vehicle Type: " + selectedVehicle.type);
+        System.out.println("  ╠═══════════════════════════════════════════════════════╣");
+        System.out.println("  ║  Services:                                            ║");
+        for (int i = 0; i < selectedServices.size(); i++) {
+            System.out.printf("  ║    %d. %-27s Rs.%-8.2f│%n",
+                    (i + 1), selectedServices.get(i), selectedCosts.get(i));
+        }
+        System.out.println("  ╠═══════════════════════════════════════════════════════╣");
+        System.out.printf("  ║  TOTAL AMOUNT                        Rs.%-8.2f│%n", totalCost);
+        System.out.println("  ╚═══════════════════════════════════════════════════════╝");
 
-        serviceQueue.add(s);  // Queue (Task 1) - FIFO
-        undoStack.push("Booked: " + id);  // Stack (Task 1)
+        System.out.print("\n  Confirm Booking? (y/n): ");
+        String confirm = sc.nextLine().toLowerCase();
 
-        System.out.println("\n  ✅ Service Booked!");
-        System.out.println("  📊 Queue Position: " + serviceQueue.size() + " (FIFO - Task 1)");
+        if (!confirm.equals("y") && !confirm.equals("yes")) {
+            System.out.println("  ❌ Booking Cancelled!");
+            return;
+        }
+
+        // Create and add each service to queue
+        for (int i = 0; i < selectedServices.size(); i++) {
+            String serviceId = serviceIdBase + "-" + String.format("%02d", (i + 1));
+            Service s = new Service(serviceId, selectedVehicle.number,
+                    selectedServices.get(i), new Date(), selectedCosts.get(i));
+            serviceQueue.add(s);
+            undoStack.push("Booked: " + serviceId);
+        }
+
+        // Final Booking Summary
+        System.out.println("\n  ╔═══════════════════════════════════════════════════════╗");
+        System.out.println("  ║  ✅ SERVICE BOOKED SUCCESSFULLY!                      ║");
+        System.out.println("  ╠═══════════════════════════════════════════════════════╣");
+        System.out.println("  ║  📋 BOOKING SUMMARY                                   ║");
+        System.out.println("  ║  ───────────────────────────────────────────────────── ║");
+        System.out.println("  ║  Customer  : " + customer.name);
+        System.out.println("  ║  Vehicle   : " + selectedVehicle.number);
+        System.out.println("  ║  Services  : " + selectedServices.size() + " services booked");
+        System.out.println("  ║  ───────────────────────────────────────────────────── ║");
+        for (int i = 0; i < selectedServices.size(); i++) {
+            System.out.printf("  ║    %d. %-27s Rs.%-8.2f│%n",
+                    (i + 1), selectedServices.get(i), selectedCosts.get(i));
+        }
+        System.out.println("  ║  ───────────────────────────────────────────────────── ║");
+        System.out.printf("  ║  TOTAL AMOUNT                    Rs.%-8.2f│%n", totalCost);
+        System.out.println("  ║  Queue Position: " + serviceQueue.size());
+        System.out.println("  ║  Date          : " + new Date());
+        System.out.println("  ╚═══════════════════════════════════════════════════════╝");
+        System.out.println("  📊 Queue (Task 1): FIFO - " + selectedServices.size() + " services added");
     }
 
-    // ===== 3. Process Service (Uses: Queue - Task 1, Stack - Task 1) =====
+    // ===== 3. Process Service (Queue - Task 1) =====
     void processService() {
         System.out.println("\n╔══════════════════════════════════════╗");
         System.out.println("║  ⚙️ PROCESS SERVICE (Queue - Task 1)║");
@@ -268,45 +434,49 @@ public class ServiceStation {
             return;
         }
 
-        Service s = serviceQueue.remove();  // Dequeue (Task 1) - FIFO
-        s.setCompleted(true);
-        completedServices.add(s);
-        undoStack.push("Processed: " + s.getServiceId());  // Stack (Task 1)
+        Service s = serviceQueue.remove();
+        if (s != null) {
+            s.setCompleted(true);
+            completedServices.add(s);
+            undoStack.push("Processed: " + s.getServiceId());
 
-        Vehicle v = vehicles.search(s.getVehicleNumber());
-        String name = (v != null) ? v.ownerName : "Unknown";
+            Vehicle v = vehicles.search(s.getVehicleNumber());
+            String name = (v != null) ? v.ownerName : "Unknown";
 
-        System.out.println("\n  ✅ Service Completed!");
-        System.out.println("  ┌─────────────────────────────────────┐");
-        System.out.println("  │  ID     : " + s.getServiceId());
-        System.out.println("  │  Type   : " + s.getServiceType());
-        System.out.println("  │  Cost   : Rs." + s.getCost());
-        System.out.println("  │  Owner  : " + name);
-        System.out.println("  └─────────────────────────────────────┘");
-        System.out.println("  📊 Remaining in Queue: " + serviceQueue.size());
+            System.out.println("\n  ✅ Service Completed!");
+            System.out.println("  ┌─────────────────────────────────────────────────────┐");
+            System.out.println("  │  ID     : " + s.getServiceId());
+            System.out.println("  │  Type   : " + s.getServiceType());
+            System.out.println("  │  Cost   : Rs." + s.getCost());
+            System.out.println("  │  Vehicle: " + s.getVehicleNumber());
+            System.out.println("  │  Owner  : " + name);
+            System.out.println("  └─────────────────────────────────────────────────────┘");
+            System.out.println("  📊 Remaining in Queue: " + serviceQueue.size());
+        }
     }
 
-    // ===== 4. View All Services (Uses: Linked List - Task 1, Sorting - Task 3) =====
+    // ===== 4. View All Services =====
     void viewServices() {
         System.out.println("\n╔══════════════════════════════════════╗");
-        System.out.println("║  📋 ALL SERVICES (Linked List - Task 1)║");
+        System.out.println("║  📋 ALL SERVICES                    ║");
         System.out.println("╚══════════════════════════════════════╝");
 
-        System.out.println("\n  COMPLETED SERVICES (Linked List - Task 1):");
+        System.out.println("\n  COMPLETED SERVICES:");
         if (completedServices.isEmpty()) {
             System.out.println("    None");
         } else {
-            // Bubble Sort - Sort by Cost (Task 3)
             Service[] sorted = completedServices.toArray(new Service[0]);
             Sort.bubbleSort(sorted);
 
-            System.out.println("  ┌─────────────────────────────────────────────┐");
+            System.out.println("  ┌─────────────────────────────────────────────────────────────┐");
+            System.out.printf("  │  %-3s %-10s %-25s %-10s %-10s│%n", "No", "ID", "Service", "Cost", "Vehicle");
+            System.out.println("  ├─────────────────────────────────────────────────────────────┤");
             for (int i = 0; i < sorted.length; i++) {
                 Service s = sorted[i];
-                Vehicle v = vehicles.search(s.getVehicleNumber());
-                System.out.println("  │  " + (i + 1) + ". " + s + " | " + (v != null ? v.ownerName : "Unknown"));
+                System.out.printf("  │  %-3d %-10s %-25s Rs.%-7.2f %-10s│%n",
+                        (i + 1), s.getServiceId(), s.getServiceType(), s.getCost(), s.getVehicleNumber());
             }
-            System.out.println("  └─────────────────────────────────────────────┘");
+            System.out.println("  └─────────────────────────────────────────────────────────────┘");
             System.out.println("  📊 Sorted by Cost using Bubble Sort (Task 3)");
         }
 
@@ -318,7 +488,7 @@ public class ServiceStation {
         System.out.println("\n  💰 Total Revenue: Rs." + total);
     }
 
-    // ===== 5. Generate Bill (Uses: Linear Search - Task 3) =====
+    // ===== 5. Generate Bill =====
     void generateBill() {
         System.out.println("\n╔══════════════════════════════════════╗");
         System.out.println("║  🧾 GENERATE BILL                  ║");
@@ -335,15 +505,14 @@ public class ServiceStation {
 
         List<Vehicle> customerVehicles = getVehiclesByPhone(phone);
         if (customerVehicles.isEmpty()) {
-            System.out.println("  ❌ No vehicles!");
+            System.out.println("  ❌ No vehicles found for this customer!");
             return;
         }
 
         System.out.println("\n  ℹ️ Customer: " + customer.name);
         System.out.println("  📱 Phone: " + customer.phone);
 
-        // Linear Search (Task 3) - Display vehicles
-        System.out.println("\n  🚗 Vehicles (Linear Search - Task 3):");
+        System.out.println("\n  🚗 Vehicles:");
         Vehicle[] allVehicles = vehicles.toArray();
         for (Vehicle v : customerVehicles) {
             int idx = Search.linearSearch(allVehicles, v.number);
@@ -360,56 +529,56 @@ public class ServiceStation {
         }
 
         if (allServices.isEmpty()) {
-            System.out.println("  ❌ No services found!");
+            System.out.println("  ❌ No completed services found for this customer!");
             return;
         }
 
         double sub = 0;
-        System.out.println("\n  ┌─────────────────────────────────────────────┐");
-        System.out.println("  │  INVOICE                                     │");
-        System.out.println("  ├─────────────────────────────────────────────┤");
+        System.out.println("\n  ┌─────────────────────────────────────────────────────────────┐");
+        System.out.println("  │  INVOICE                                                     │");
+        System.out.println("  ├─────────────────────────────────────────────────────────────┤");
         System.out.println("  │  Customer : " + customer.name);
         System.out.println("  │  Phone    : " + customer.phone);
         System.out.println("  │  Address  : " + customer.address);
-        System.out.println("  ├─────────────────────────────────────────────┤");
+        System.out.println("  ├─────────────────────────────────────────────────────────────┤");
 
         for (Service s : allServices) {
-            System.out.printf("  │  %-15s Rs.%-7.2f│\n", s.getServiceType(), s.getCost());
+            System.out.printf("  │  %-27s Rs.%-7.2f│\n", s.getServiceType(), s.getCost());
             sub += s.getCost();
         }
 
         double charge = sub * 0.10;
         double total = sub + charge;
-        System.out.println("  ├─────────────────────────────────────────────┤");
-        System.out.printf("  │  Sub Total      Rs.%-7.2f│\n", sub);
-        System.out.printf("  │  Service Charge Rs.%-7.2f│\n", charge);
-        System.out.printf("  │  TOTAL          Rs.%-7.2f│\n", total);
-        System.out.println("  └─────────────────────────────────────────────┘");
-        System.out.println("  🚗 Thank You!");
+        System.out.println("  ├─────────────────────────────────────────────────────────────┤");
+        System.out.printf("  │  Sub Total              Rs.%-7.2f│\n", sub);
+        System.out.printf("  │  Service Charge (10%%)   Rs.%-7.2f│\n", charge);
+        System.out.printf("  │  TOTAL                  Rs.%-7.2f│\n", total);
+        System.out.println("  └─────────────────────────────────────────────────────────────┘");
+        System.out.println("  🚗 Thank You! Drive Safe!");
     }
 
-    // ===== 6. View All Customers (Uses: Set ADT - Task 2) =====
+    // ===== 6. View All Customers =====
     void viewAllCustomers() {
         System.out.println("\n╔══════════════════════════════════════╗");
-        System.out.println("║  👥 ALL CUSTOMERS (Set ADT - Task 2)║");
+        System.out.println("║  👥 ALL CUSTOMERS                  ║");
         System.out.println("╚══════════════════════════════════════╝");
 
         if (customers.isEmpty()) {
-            System.out.println("  No customers.");
+            System.out.println("  No customers registered.");
             return;
         }
 
-        System.out.println("\n  ┌─────────────────────────────────────────────┐");
-        System.out.printf("  │  %-3s %-15s %-12s %-10s│%n", "No", "Name", "Phone", "Vehicles");
-        System.out.println("  ├─────────────────────────────────────────────┤");
+        System.out.println("\n  ┌─────────────────────────────────────────────────────────────┐");
+        System.out.printf("  │  %-3s %-15s %-12s %-15s %-10s│%n", "No", "Name", "Phone", "Address", "Vehicles");
+        System.out.println("  ├─────────────────────────────────────────────────────────────┤");
         for (int i = 0; i < customers.size(); i++) {
             Customer c = customers.get(i);
             List<Vehicle> vList = getVehiclesByPhone(c.phone);
-            System.out.printf("  │  %-3d %-15s %-12s %-10d│%n",
-                    (i + 1), c.name, c.phone, vList.size());
+            System.out.printf("  │  %-3d %-15s %-12s %-15s %-10d│%n",
+                    (i + 1), c.name, c.phone, c.address, vList.size());
         }
-        System.out.println("  └─────────────────────────────────────────────┘");
-        System.out.println("\n  📊 Customer Phone Numbers (Set ADT): " + customerPhoneSet);
-        System.out.println("  📊 Total Customers: " + customers.size());
+        System.out.println("  └─────────────────────────────────────────────────────────────┘");
+        System.out.println("\n  📊 Total Customers: " + customers.size());
+        System.out.println("  📊 Customer Phone Numbers (Set ADT - Task 2): " + customerPhoneSet);
     }
 }
