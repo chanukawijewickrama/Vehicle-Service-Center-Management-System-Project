@@ -214,9 +214,9 @@ public class ServiceStation {
         System.out.println("║  🔧 BOOK SERVICE (Queue - Task 1)  ║");
         System.out.println("╚══════════════════════════════════════╝");
 
-        System.out.print("  Service ID: ");
+        System.out.print("  Service ID (eg: S001 ): ");
         String id = sc.nextLine();
-        System.out.print("  Vehicle Number: ");
+        System.out.print("  Vehicle Number (eg: ABC-####): ");
         String num = sc.nextLine();
 
         if (vehicles.search(num) == null) {
