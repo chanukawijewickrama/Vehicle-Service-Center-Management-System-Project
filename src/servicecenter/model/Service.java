@@ -19,7 +19,6 @@ public class Service {
         this.completed = false;
     }
 
-    // ===== Getters =====
     public String getServiceId() { return id; }
     public String getVehicleNumber() { return vehicleNumber; }
     public String getServiceType() { return type; }
@@ -27,12 +26,6 @@ public class Service {
     public double getCost() { return cost; }
     public boolean isCompleted() { return completed; }
 
-    // ===== Setters =====
-    public void setServiceId(String id) { this.id = id; }
-    public void setVehicleNumber(String vehicleNumber) { this.vehicleNumber = vehicleNumber; }
-    public void setServiceType(String type) { this.type = type; }
-    public void setServiceDate(Date date) { this.date = date; }
-    public void setCost(double cost) { this.cost = cost; }
     public void setCompleted(boolean completed) { this.completed = completed; }
 
     public String toString() {

@@ -3,7 +3,7 @@ package servicecenter.datastructures;
 import java.util.*;
 
 public class ServiceGraph {
-    Map<String, List<String>> graph;
+    public Map<String, List<String>> graph;
 
     public ServiceGraph() {
         graph = new HashMap<>();
@@ -17,8 +17,10 @@ public class ServiceGraph {
 
     public void addEdge(String from, String to) {
         if (graph.containsKey(from) && graph.containsKey(to)) {
-            graph.get(from).add(to);
-            graph.get(to).add(from);
+            if (!graph.get(from).contains(to)) {
+                graph.get(from).add(to);
+                graph.get(to).add(from);
+            }
         }
     }
 

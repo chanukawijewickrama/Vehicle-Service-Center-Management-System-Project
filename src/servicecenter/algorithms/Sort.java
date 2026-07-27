@@ -4,7 +4,7 @@ import servicecenter.model.Service;
 
 public class Sort {
 
-    // Bubble Sort - by Cost (Member 1)
+    // Bubble Sort - by Cost
     public static void bubbleSort(Service[] arr) {
         for (int i = 0; i < arr.length - 1; i++) {
             for (int j = 0; j < arr.length - i - 1; j++) {
@@ -18,7 +18,7 @@ public class Sort {
         System.out.println("  ✅ Bubble Sort - Sorted by Cost");
     }
 
-    // Selection Sort - by Date (Member 2)
+    // Selection Sort - by Date
     public static void selectionSort(Service[] arr) {
         for (int i = 0; i < arr.length - 1; i++) {
             int min = i;
@@ -34,7 +34,7 @@ public class Sort {
         System.out.println("  ✅ Selection Sort - Sorted by Date");
     }
 
-    // Insertion Sort - by Type (Member 3)
+    // Insertion Sort - by Type
     public static void insertionSort(Service[] arr) {
         for (int i = 1; i < arr.length; i++) {
             Service key = arr[i];
@@ -48,7 +48,7 @@ public class Sort {
         System.out.println("  ✅ Insertion Sort - Sorted by Type");
     }
 
-    // Merge Sort - by ID (Member 4)
+    // Merge Sort - by ID
     public static void mergeSort(Service[] arr) {
         mergeSortRec(arr, 0, arr.length - 1);
         System.out.println("  ✅ Merge Sort - Sorted by ID");
@@ -81,7 +81,7 @@ public class Sort {
         while (j < n2) arr[k++] = R[j++];
     }
 
-    // Quick Sort - by Vehicle Number (Member 5)
+    // Quick Sort - by Vehicle Number
     public static void quickSort(Service[] arr) {
         quickSortRec(arr, 0, arr.length - 1);
         System.out.println("  ✅ Quick Sort - Sorted by Vehicle Number");

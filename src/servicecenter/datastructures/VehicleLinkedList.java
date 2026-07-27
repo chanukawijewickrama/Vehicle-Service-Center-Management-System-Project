@@ -3,13 +3,13 @@ package servicecenter.datastructures;
 import servicecenter.model.Vehicle;
 
 public class VehicleLinkedList {
-    Node head;
-    int size;
+    public Node head;
+    public int size;
 
-    class Node {
-        Vehicle data;
-        Node next;
-        Node(Vehicle data) { this.data = data; }
+    public class Node {
+        public Vehicle data;
+        public Node next;
+        public Node(Vehicle data) { this.data = data; }
     }
 
     public void add(Vehicle v) {

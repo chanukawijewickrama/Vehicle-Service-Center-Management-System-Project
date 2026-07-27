@@ -5,7 +5,7 @@ import java.util.LinkedList;
 import java.util.Queue;
 
 public class ServiceQueue {
-    Queue<Service> queue;
+    public Queue<Service> queue;
 
     public ServiceQueue() {
         queue = new LinkedList<>();

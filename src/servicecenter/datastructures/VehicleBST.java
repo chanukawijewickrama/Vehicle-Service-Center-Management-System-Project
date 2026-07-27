@@ -3,13 +3,13 @@ package servicecenter.datastructures;
 import servicecenter.model.Vehicle;
 
 public class VehicleBST {
-    Node root;
-    int size;
+    public Node root;
+    public int size;
 
-    class Node {
-        Vehicle data;
-        Node left, right;
-        Node(Vehicle data) { this.data = data; }
+    public class Node {
+        public Vehicle data;
+        public Node left, right;
+        public Node(Vehicle data) { this.data = data; }
     }
 
     public void insert(Vehicle v) {

@@ -3,14 +3,14 @@ package servicecenter.datastructures;
 import servicecenter.model.Vehicle;
 
 public class VehicleAVL {
-    Node root;
-    int size;
+    public Node root;
+    public int size;
 
-    class Node {
-        Vehicle data;
-        Node left, right;
-        int height;
-        Node(Vehicle data) { this.data = data; height = 1; }
+    public class Node {
+        public Vehicle data;
+        public Node left, right;
+        public int height;
+        public Node(Vehicle data) { this.data = data; height = 1; }
     }
 
     int height(Node n) { return n == null ? 0 : n.height; }

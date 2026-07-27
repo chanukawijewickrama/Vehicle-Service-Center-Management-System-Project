@@ -1,19 +1,17 @@
 package servicecenter.model;
 
 public class Customer {
-    String id;
-    String name;
-    String phone;
-    String address;
+    public String name;
+    public String phone;
+    public String address;
 
-    public Customer(String id, String name, String phone, String address) {
-        this.id = id;
+    public Customer(String name, String phone, String address) {
         this.name = name;
         this.phone = phone;
         this.address = address;
     }
 
     public String toString() {
-        return id + " | " + name + " | " + phone;
+        return name + " | " + phone + " | " + address;
     }
 }

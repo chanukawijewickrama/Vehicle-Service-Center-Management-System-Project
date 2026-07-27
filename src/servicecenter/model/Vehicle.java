@@ -2,12 +2,12 @@ package servicecenter.model;
 
 public class Vehicle {
     public String number;
-    public String type;          // Car, Van, Bus, Lorry, Cab, SUV
+    public String type;
     public String model;
-    public String engineCapacity;  // Engine Number වෙනුවට Engine Capacity
-    public String fuelType;        // Petrol / Diesel
+    public String engineCapacity;
+    public String fuelType;
     public String ownerName;
-    String ownerPhone;
+    public String ownerPhone;
 
     public Vehicle(String number, String type, String model, String engineCapacity,
                    String fuelType, String ownerName, String ownerPhone) {

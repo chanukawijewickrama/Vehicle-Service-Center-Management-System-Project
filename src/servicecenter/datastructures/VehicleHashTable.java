@@ -4,8 +4,8 @@ import servicecenter.model.Vehicle;
 import java.util.LinkedList;
 
 public class VehicleHashTable {
-    LinkedList<Vehicle>[] table;
-    int size;
+    public LinkedList<Vehicle>[] table;
+    public int size;
 
     @SuppressWarnings("unchecked")
     public VehicleHashTable() {

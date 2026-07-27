@@ -3,7 +3,7 @@ package servicecenter.datastructures;
 import java.util.Stack;
 
 public class UndoStack {
-    Stack<String> undo;
+    public Stack<String> undo;
 
     public UndoStack() {
         undo = new Stack<>();
