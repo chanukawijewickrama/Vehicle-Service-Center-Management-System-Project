@@ -25,7 +25,6 @@ public class VehicleBST {
         } else if (v.number.compareTo(root.data.number) > 0) {
             root.right = insertRec(root.right, v);
         } else {
-            // System.out.println("  ⚠️ Already exists!");
             size--;
             return root;
         }

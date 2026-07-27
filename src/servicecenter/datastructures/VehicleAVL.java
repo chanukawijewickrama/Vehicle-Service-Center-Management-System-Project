@@ -49,7 +49,6 @@ public class VehicleAVL {
         } else if (v.number.compareTo(node.data.number) > 0) {
             node.right = insertRec(node.right, v);
         } else {
-            // System.out.println("  ⚠️ Already exists!");
             size--;
             return node;
         }

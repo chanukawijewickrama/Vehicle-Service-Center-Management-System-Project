@@ -22,13 +22,11 @@ public class VehicleHashTable {
         int index = hash(v.number);
         for (Vehicle veh : table[index]) {
             if (veh.number.equals(v.number)) {
-                // System.out.println("  ⚠️ Already exists!");
                 return;
             }
         }
         table[index].add(v);
         size++;
-        // System.out.println("  ✅ Added to Hash Table (Bucket: " + index + ")");
     }
 
     public Vehicle get(String number) {
