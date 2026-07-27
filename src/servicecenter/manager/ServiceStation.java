@@ -96,16 +96,16 @@ public class ServiceStation {
 
     public void displayMenu() {
         while (true) {
-            System.out.println("\n╔══════════════════════════════════════╗");
-            System.out.println("║  📋 MAIN MENU                      ║");
+            System.out.println("\n╔════════════════════════════════════╗");
+            System.out.println("║  📋 MAIN MENU                        ║");
             System.out.println("╠══════════════════════════════════════╣");
-            System.out.println("║  1. Register Vehicle               ║");
-            System.out.println("║  2. Book Service (Queue)           ║");
-            System.out.println("║  3. Process Service (Queue)        ║");
-            System.out.println("║  4. View All Services              ║");
-            System.out.println("║  5. Generate Bill                  ║");
-            System.out.println("║  6. View All Customers             ║");
-            System.out.println("║  7. Exit                          ║");
+            System.out.println("║  1. Register Vehicle                 ║");
+            System.out.println("║  2. Book Service                     ║");
+            System.out.println("║  3. Process Service                  ║");
+            System.out.println("║  4. View All Services                ║");
+            System.out.println("║  5. Generate Bill                    ║");
+            System.out.println("║  6. View All Customers               ║");
+            System.out.println("║  7. Exit                             ║");
             System.out.println("╚══════════════════════════════════════╝");
             System.out.print("  Choose: ");
 
