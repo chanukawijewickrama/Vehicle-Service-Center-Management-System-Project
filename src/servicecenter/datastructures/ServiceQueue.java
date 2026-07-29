@@ -17,7 +17,7 @@ public class ServiceQueue {
 
     public Service remove() {
         if (queue.isEmpty()) {
-            System.out.println("  ❌ Queue is empty!");
+            System.out.println("   Queue is empty!");
             return null;
         }
         return queue.poll();

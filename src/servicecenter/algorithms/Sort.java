@@ -15,7 +15,7 @@ public class Sort {
                 }
             }
         }
-        System.out.println("  ✅ Bubble Sort - Sorted by Cost");
+        System.out.println("   Bubble Sort - Sorted by Cost");
     }
 
     // Selection Sort - by Date
@@ -31,7 +31,7 @@ public class Sort {
             arr[i] = arr[min];
             arr[min] = temp;
         }
-        System.out.println("  ✅ Selection Sort - Sorted by Date");
+        System.out.println("   Selection Sort - Sorted by Date");
     }
 
     // Insertion Sort - by Type
@@ -45,13 +45,13 @@ public class Sort {
             }
             arr[j + 1] = key;
         }
-        System.out.println("  ✅ Insertion Sort - Sorted by Type");
+        System.out.println("   Insertion Sort - Sorted by Type");
     }
 
     // Merge Sort - by ID
     public static void mergeSort(Service[] arr) {
         mergeSortRec(arr, 0, arr.length - 1);
-        System.out.println("  ✅ Merge Sort - Sorted by ID");
+        System.out.println("   Merge Sort - Sorted by ID");
     }
 
     static void mergeSortRec(Service[] arr, int l, int r) {
