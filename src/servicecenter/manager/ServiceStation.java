@@ -565,18 +565,24 @@ public class ServiceStation {
             System.out.println("   No completed services found for this customer!");
             return;
         }
-
         double sub = 0;
+        String vehicleNumbers = "";
+        for (int i = 0; i < customerVehicles.size(); i++) {
+            vehicleNumbers += customerVehicles.get(i).number;
+            if (i < customerVehicles.size() - 1) vehicleNumbers += ", ";
+        }
+
         System.out.println("  ┌─────────────────────────────────────────────────────────────┐");
         System.out.println("  │                          INVOICE                            │");
         System.out.println("  ├─────────────────────────────────────────────────────────────┤");
         System.out.println("  │  Customer : " + customer.name );
         System.out.println("  │  Phone    : " + customer.phone);
-        System.out.println("  │  Address  : " + customer.address);
+        System.out.println("  │  Vehicle Number  : " + vehicleNumbers);
         System.out.println("  ├─────────────────────────────────────────────────────────────┤");
 
         for (Service s : allServices) {
-            System.out.printf("  │  %-27s Rs.%-7.2f│\n", s.getServiceType(), s.getCost());
+            System.out.printf("  │  %-15s Vehicle: %-10s Rs.%-7.2f│\n",
+                    s.getServiceType(), s.getVehicleNumber(), s.getCost());
             sub += s.getCost();
         }
 
