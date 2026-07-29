@@ -451,7 +451,7 @@ public class ServiceStation {
         System.out.println("  ║  Queue Position: " + serviceQueue.size());
         System.out.println("  ║  Date          : " + new Date());
         System.out.println("  ╚═══════════════════════════════════════════════════════╝");
-        System.out.println("   Queue (Task 1): FIFO - " + selectedServices.size() + " services added");
+        System.out.println("   Queue : FIFO - " + selectedServices.size() + " services added");
     }
 
     // ===== 3. Process Service =====
@@ -508,10 +508,10 @@ public class ServiceStation {
                         (i + 1), s.getServiceId(), s.getServiceType(), s.getCost(), s.getVehicleNumber());
             }
             System.out.println("  └─────────────────────────────────────────────────────────────┘");
-            System.out.println("  Sorted by Cost using Bubble Sort (Task 3)");
+            System.out.println("  Sorted by Cost using Bubble Sort ");
         }
 
-        System.out.println("\n  PENDING SERVICES (Queue - Task 1):");
+        System.out.println("\n  PENDING SERVICES :");
         serviceQueue.display();
 
         double total = 0;
@@ -616,57 +616,7 @@ public class ServiceStation {
         }
         System.out.println("  └─────────────────────────────────────────────────────────────┘");
         System.out.println("\n   Total Customers: " + customers.size());
-        System.out.println("   Customer Phone Numbers (Set ADT - Task 2): " + customerPhoneSet);
+        System.out.println("   Customer Phone Numbers : " + customerPhoneSet);
     }
 
-    // ===== 7. Complexity Analysis (Option 7 විතරක්) =====
-    void showComplexityAnalysis() {
-        System.out.println("╔════════════════════════════════════════════════════════════╗");
-        System.out.println("║           COMPLEXITY ANALYSIS - COMPLETE SUMMARY           ║");
-        System.out.println("╚════════════════════════════════════════════════════════════╝");
-
-        System.out.println("  ┌─────────────────────────────────────────────────────────────────────────┐");
-        System.out.println("  │                            DATA STRUCTURES                              │");
-        System.out.println("  ├─────────────────────────────────────────────────────────────────────────┤");
-        System.out.printf("  │  %-20s %-15s %-15s %-15s %-15s│%n", "DS", "Best", "Average", "Worst", "Space");
-        System.out.println("  ├─────────────────────────────────────────────────────────────────────────┤");
-        System.out.printf("  │  %-20s %-15s %-15s %-15s %-15s│%n", "Linked List", "O(1)", "O(n)", "O(n)", "O(n)");
-        System.out.printf("  │  %-20s %-15s %-15s %-15s %-15s│%n", "Stack", "O(1)", "O(1)", "O(1)", "O(n)");
-        System.out.printf("  │  %-20s %-15s %-15s %-15s %-15s│%n", "Queue", "O(1)", "O(1)", "O(1)", "O(n)");
-        System.out.printf("  │  %-20s %-15s %-15s %-15s %-15s│%n", "BST", "O(log n)", "O(log n)", "O(n)", "O(n)");
-        System.out.printf("  │  %-20s %-15s %-15s %-15s %-15s│%n", "AVL Tree", "O(log n)", "O(log n)", "O(log n)", "O(n)");
-        System.out.printf("  │  %-20s %-15s %-15s %-15s %-15s│%n", "Hash Table", "O(1)", "O(1)", "O(n)", "O(n)");
-        System.out.printf("  │  %-20s %-15s %-15s %-15s %-15s│%n", "Set ADT", "O(1)", "O(1)", "O(n)", "O(n)");
-        System.out.printf("  │  %-20s %-15s %-15s %-15s %-15s│%n", "Graph (BFS/DFS)", "O(V+E)", "O(V+E)", "O(V+E)", "O(V)");
-        System.out.println("  └─────────────────────────────────────────────────────────────────────────┘");
-
-        System.out.println("  ┌─────────────────────────────────────────────────────────────────────────┐");
-        System.out.println("  │                            ALGORITHMS                                   │");
-        System.out.println("  ├─────────────────────────────────────────────────────────────────────────┤");
-        System.out.printf("  │  %-20s %-15s %-15s %-15s %-15s│%n", "Algorithm", "Best", "Average", "Worst", "Space");
-        System.out.println("  ├─────────────────────────────────────────────────────────────────────────┤");
-        System.out.printf("  │  %-20s %-15s %-15s %-15s %-15s│%n", "Linear Search", "O(1)", "O(n)", "O(n)", "O(1)");
-        System.out.printf("  │  %-20s %-15s %-15s %-15s %-15s│%n", "Bubble Sort", "O(n)", "O(n²)", "O(n²)", "O(1)");
-        System.out.printf("  │  %-20s %-15s %-15s %-15s %-15s│%n", "Selection Sort", "O(n²)", "O(n²)", "O(n²)", "O(1)");
-        System.out.printf("  │  %-20s %-15s %-15s %-15s %-15s│%n", "Insertion Sort", "O(n)", "O(n²)", "O(n²)", "O(1)");
-        System.out.printf("  │  %-20s %-15s %-15s %-15s %-15s│%n", "Merge Sort", "O(n log n)", "O(n log n)", "O(n log n)", "O(n)");
-        System.out.printf("  │  %-20s %-15s %-15s %-15s %-15s│%n", "Quick Sort", "O(n log n)", "O(n log n)", "O(n²)", "O(log n)");
-        System.out.println("  └─────────────────────────────────────────────────────────────────────────┘");
-
-        System.out.println("  ┌─────────────────────────────────────────────────────────────────────────┐");
-        System.out.println("  │                 OPERATION COMPLEXITY IN SYSTEM                          │");
-        System.out.println("  ├─────────────────────────────────────────────────────────────────────────┤");
-        System.out.println("  │  Register Vehicle  : O(1) + O(log n) + O(log n) + O(1) + O(1)           │");
-        System.out.println("  │                    = O(log n)                                           │");
-        System.out.println("  │  Book Service      : O(1) per service (Queue + Stack)                   │");
-        System.out.println("  │  Process Service   : O(1) + O(1) + O(n) = O(n)                          │");
-        System.out.println("  │  View Services     : O(n²) (Bubble Sort)                                │");
-        System.out.println("  │  Generate Bill     : O(n) (Linear Search)                               │");
-        System.out.println("  │  View Customers    : O(n) (Iterate through list)                        │");
-        System.out.println("  └─────────────────────────────────────────────────────────────────────────┘");
-
-        System.out.println("\n   n = Number of elements in the data structure");
-        System.out.println("   V = Number of vertices, E = Number of edges (for Graph)");
-        System.out.println("   All complexities are theoretical based on standard implementations");
-    }
 }
