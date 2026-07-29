@@ -26,7 +26,7 @@ public class ServiceGraph {
 
     public void bfs(String start) {
         if (!graph.containsKey(start)) {
-            System.out.println("  ❌ Not found!");
+            System.out.println("  Not found!");
             return;
         }
         System.out.print("  BFS: ");
@@ -50,7 +50,7 @@ public class ServiceGraph {
 
     public void dfs(String start) {
         if (!graph.containsKey(start)) {
-            System.out.println("  ❌ Not found!");
+            System.out.println("   Not found!");
             return;
         }
         System.out.print("  DFS: ");

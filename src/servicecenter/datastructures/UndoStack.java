@@ -15,11 +15,11 @@ public class UndoStack {
 
     public void undo() {
         if (undo.isEmpty()) {
-            System.out.println("  ❌ Nothing to undo!");
+            System.out.println("   Nothing to undo!");
             return;
         }
         String action = undo.pop();
-        System.out.println("  ↩️ Undo: " + action);
+        System.out.println("   Undo: " + action);
     }
 
     public void display() {
