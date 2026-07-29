@@ -523,8 +523,8 @@ public class ServiceStation {
 
     // ===== 5. Generate Bill =====
     void generateBill() {
-        System.out.println("\n╔════════════════════════════════╗");
-        System.out.println("║   GENERATE BILL                  ║");
+        System.out.println("╔══════════════════════════════════╗");
+        System.out.println("║          GENERATE BILL           ║");
         System.out.println("╚══════════════════════════════════╝");
 
         System.out.print("  Customer Phone: ");
@@ -575,8 +575,8 @@ public class ServiceStation {
         System.out.println("  ┌─────────────────────────────────────────────────────────────┐");
         System.out.println("  │                          INVOICE                            │");
         System.out.println("  ├─────────────────────────────────────────────────────────────┤");
-        System.out.println("  │  Customer : " + customer.name );
-        System.out.println("  │  Phone    : " + customer.phone);
+        System.out.println("  │  Customer        : " + customer.name );
+        System.out.println("  │  Phone           : " + customer.phone);
         System.out.println("  │  Vehicle Number  : " + vehicleNumbers);
         System.out.println("  ├─────────────────────────────────────────────────────────────┤");
 
@@ -598,8 +598,8 @@ public class ServiceStation {
 
     // ===== 6. View All Customers =====
     void viewAllCustomers() {
-        System.out.println("\n╔════════════════════════════════╗");
-        System.out.println("║   ALL CUSTOMERS                  ║");
+        System.out.println("╔══════════════════════════════════╗");
+        System.out.println("║          ALL CUSTOMERS           ║");
         System.out.println("╚══════════════════════════════════╝");
 
         if (customers.isEmpty()) {
@@ -623,12 +623,12 @@ public class ServiceStation {
 
     // ===== 7. Complexity Analysis (Option 7 විතරක්) =====
     void showComplexityAnalysis() {
-        System.out.println("\n╔══════════════════════════════════════════════════════════╗");
-        System.out.println("║   COMPLEXITY ANALYSIS (Task 4) - COMPLETE SUMMARY          ║");
+        System.out.println("╔════════════════════════════════════════════════════════════╗");
+        System.out.println("║           COMPLEXITY ANALYSIS - COMPLETE SUMMARY           ║");
         System.out.println("╚════════════════════════════════════════════════════════════╝");
 
-        System.out.println("\n  ┌─────────────────────────────────────────────────────────────────────────┐");
-        System.out.println("  │  DATA STRUCTURES                                                         │");
+        System.out.println("  ┌─────────────────────────────────────────────────────────────────────────┐");
+        System.out.println("  │                            DATA STRUCTURES                              │");
         System.out.println("  ├─────────────────────────────────────────────────────────────────────────┤");
         System.out.printf("  │  %-20s %-15s %-15s %-15s %-15s│%n", "DS", "Best", "Average", "Worst", "Space");
         System.out.println("  ├─────────────────────────────────────────────────────────────────────────┤");
@@ -642,8 +642,8 @@ public class ServiceStation {
         System.out.printf("  │  %-20s %-15s %-15s %-15s %-15s│%n", "Graph (BFS/DFS)", "O(V+E)", "O(V+E)", "O(V+E)", "O(V)");
         System.out.println("  └─────────────────────────────────────────────────────────────────────────┘");
 
-        System.out.println("\n  ┌─────────────────────────────────────────────────────────────────────────┐");
-        System.out.println("  │  ALGORITHMS                                                             │");
+        System.out.println("  ┌─────────────────────────────────────────────────────────────────────────┐");
+        System.out.println("  │                            ALGORITHMS                                   │");
         System.out.println("  ├─────────────────────────────────────────────────────────────────────────┤");
         System.out.printf("  │  %-20s %-15s %-15s %-15s %-15s│%n", "Algorithm", "Best", "Average", "Worst", "Space");
         System.out.println("  ├─────────────────────────────────────────────────────────────────────────┤");
@@ -655,13 +655,13 @@ public class ServiceStation {
         System.out.printf("  │  %-20s %-15s %-15s %-15s %-15s│%n", "Quick Sort", "O(n log n)", "O(n log n)", "O(n²)", "O(log n)");
         System.out.println("  └─────────────────────────────────────────────────────────────────────────┘");
 
-        System.out.println("\n  ┌─────────────────────────────────────────────────────────────────────────┐");
-        System.out.println("  │  OPERATION COMPLEXITY IN SYSTEM                                        │");
+        System.out.println("  ┌─────────────────────────────────────────────────────────────────────────┐");
+        System.out.println("  │                 OPERATION COMPLEXITY IN SYSTEM                          │");
         System.out.println("  ├─────────────────────────────────────────────────────────────────────────┤");
-        System.out.println("  │  Register Vehicle  : O(1) + O(log n) + O(log n) + O(1) + O(1)         │");
+        System.out.println("  │  Register Vehicle  : O(1) + O(log n) + O(log n) + O(1) + O(1)           │");
         System.out.println("  │                    = O(log n)                                           │");
-        System.out.println("  │  Book Service      : O(1) per service (Queue + Stack)                  │");
-        System.out.println("  │  Process Service   : O(1) + O(1) + O(n) = O(n)                         │");
+        System.out.println("  │  Book Service      : O(1) per service (Queue + Stack)                   │");
+        System.out.println("  │  Process Service   : O(1) + O(1) + O(n) = O(n)                          │");
         System.out.println("  │  View Services     : O(n²) (Bubble Sort)                                │");
         System.out.println("  │  Generate Bill     : O(n) (Linear Search)                               │");
         System.out.println("  │  View Customers    : O(n) (Iterate through list)                        │");
