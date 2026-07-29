@@ -125,7 +125,6 @@ public class ServiceStation {
             System.out.println("  ║  4. View All Services                ║");
             System.out.println("  ║  5. Generate Bill                    ║");
             System.out.println("  ║  6. View All Customers               ║");
-            System.out.println("  ║  7. View Complexity Analysis         ║");
             System.out.println("  ║  8. Exit                             ║");
             System.out.println("  ╚══════════════════════════════════════╝");
             System.out.print("  Choose: ");
