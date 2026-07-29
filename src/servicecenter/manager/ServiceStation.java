@@ -104,30 +104,30 @@ public class ServiceStation {
         serviceQueue.add(s3);
         serviceQueue.add(s4);
 
-        System.out.println("\n╔══════════════════════════════════════╗");
-        System.out.println("║   VEHICLE SERVICE STATION       ║");
-        System.out.println("╚══════════════════════════════════════╝");
-        System.out.println("  System Ready!");
-        System.out.println("  Vehicle Types: " + String.join(", ", vehicleTypes));
-        System.out.println("   Customer identification: Phone Number");
-        System.out.println("   Services: " + services.length + " available");
-        System.out.println("   Undo available inside Book Service (press 'u')");
+        System.out.println("  ╔══════════════════════════════════════╗");
+        System.out.println("  ║       AutoCare Service Center        ║");
+        System.out.println("  ║  Vehicle Service Management System   ║");
+        System.out.println("  ╚══════════════════════════════════════╝");
+        System.out.println("           Welcome, Administrator         ");
+        System.out.println("                                          ");
+        System.out.println("           System Status : ONLINE         ");
+        System.out.println("     Developed & Maintained By Group 38   ");
     }
 
     public void displayMenu() {
         while (true) {
-            System.out.println("\n╔════════════════════════════════════╗");
-            System.out.println("║   MAIN MENU                          ║");
-            System.out.println("╠══════════════════════════════════════╣");
-            System.out.println("║  1. Register Vehicle                 ║");
-            System.out.println("║  2. Book Service                     ║");
-            System.out.println("║  3. Process Service                  ║");
-            System.out.println("║  4. View All Services                ║");
-            System.out.println("║  5. Generate Bill                    ║");
-            System.out.println("║  6. View All Customers               ║");
-            System.out.println("║  7. View Complexity Analysis         ║");
-            System.out.println("║  8. Exit                             ║");
-            System.out.println("╚══════════════════════════════════════╝");
+            System.out.println("  ╔══════════════════════════════════════╗");
+            System.out.println("  ║             MAIN MENU                ║");
+            System.out.println("  ╠══════════════════════════════════════╣");
+            System.out.println("  ║  1. Register Vehicle                 ║");
+            System.out.println("  ║  2. Book Service                     ║");
+            System.out.println("  ║  3. Process Service                  ║");
+            System.out.println("  ║  4. View All Services                ║");
+            System.out.println("  ║  5. Generate Bill                    ║");
+            System.out.println("  ║  6. View All Customers               ║");
+            System.out.println("  ║  7. View Complexity Analysis         ║");
+            System.out.println("  ║  8. Exit                             ║");
+            System.out.println("  ╚══════════════════════════════════════╝");
             System.out.print("  Choose: ");
 
             int choice = sc.nextInt();
@@ -208,8 +208,8 @@ public class ServiceStation {
 
     // ===== 1. Register Vehicle =====
     void registerVehicle() {
-        System.out.println("\n╔════════════════════════════════════╗");
-        System.out.println("║   REGISTER VEHICLE                   ║");
+        System.out.println("╔══════════════════════════════════════╗");
+        System.out.println("║          REGISTER VEHICLE            ║");
         System.out.println("╚══════════════════════════════════════╝");
 
         System.out.print("  Vehicle Number(Ex:- ABC-1234): ");
@@ -282,8 +282,8 @@ public class ServiceStation {
 
     // ===== 2. Book Service =====
     void bookService() {
-        System.out.println("\n╔════════════════════════════════════╗");
-        System.out.println("║   BOOK SERVICE (Queue - Task 1)      ║");
+        System.out.println("╔══════════════════════════════════════╗");
+        System.out.println("║             BOOK SERVICE             ║");
         System.out.println("╚══════════════════════════════════════╝");
 
         System.out.print("  Customer Phone: ");
@@ -347,11 +347,11 @@ public class ServiceStation {
         String serviceIdBase = "S" + String.format("%03d", (serviceQueue.size() + completedServices.size() + 1));
 
         while (addingMore) {
-            System.out.println("\n  ┌─────────────────────────────────────────────────────┐");
-            System.out.println("  │  Commands:                                         │");
-            System.out.println("  │    [1-" + services.length + "] - Select Service    │");
-            System.out.println("  │    [u] - Undo Last Added Service                  │");
-            System.out.println("  │    [d] - Done / Finish Selection                  │");
+            System.out.println("\n┌─────────────────────────────────────────────────────┐");
+            System.out.println("  │  Commands:                                          │");
+            System.out.println("  │    [1-" + services.length + "] - Select Service     │");
+            System.out.println("  │    [u] - Undo Last Added Service                    │");
+            System.out.println("  │    [d] - Done / Finish Selection                    │");
             System.out.println("  └─────────────────────────────────────────────────────┘");
             System.out.print("  Enter command: ");
             String input = sc.nextLine().trim().toLowerCase();
@@ -403,8 +403,8 @@ public class ServiceStation {
             }
         }
 
-        System.out.println("\n  ╔═══════════════════════════════════════════════════════╗");
-        System.out.println("  ║   BOOKING PREVIEW                                   ║");
+        System.out.println("  ╔═══════════════════════════════════════════════════════╗");
+        System.out.println("  ║                   BOOKING PREVIEW                     ║");
         System.out.println("  ╠═══════════════════════════════════════════════════════╣");
         System.out.println("  ║  Customer  : " + customer.name);
         System.out.println("  ║  Vehicle   : " + selectedVehicle.number + " (" + selectedVehicle.model + ")");
@@ -416,7 +416,7 @@ public class ServiceStation {
                     (i + 1), selectedServices.get(i), selectedCosts.get(i));
         }
         System.out.println("  ╠═══════════════════════════════════════════════════════╣");
-        System.out.printf("  ║  TOTAL AMOUNT                        Rs.%-8.2f│%n", totalCost);
+        System.out.printf("   ║  TOTAL AMOUNT                        Rs.%-8.2f│%n", totalCost);
         System.out.println("  ╚═══════════════════════════════════════════════════════╝");
 
         System.out.print("\n  Confirm Booking? (y/n): ");
@@ -435,11 +435,11 @@ public class ServiceStation {
             undoStack.push("Booked: " + serviceId);
         }
 
-        System.out.println("\n  ╔═══════════════════════════════════════════════════════╗");
-        System.out.println("  ║   SERVICE BOOKED SUCCESSFULLY!                      ║");
+        System.out.println("  ╔═══════════════════════════════════════════════════════╗");
+        System.out.println("  ║             SERVICE BOOKED SUCCESSFULLY!              ║");
         System.out.println("  ╠═══════════════════════════════════════════════════════╣");
-        System.out.println("  ║   BOOKING SUMMARY                                   ║");
-        System.out.println("  ║  ───────────────────────────────────────────────────── ║");
+        System.out.println("  ║   BOOKING SUMMARY                                     ║");
+        System.out.println("  ║  ──────────────────────────────────────────────────── ║");
         System.out.println("  ║  Customer  : " + customer.name);
         System.out.println("  ║  Vehicle   : " + selectedVehicle.number);
         System.out.println("  ║  Services  : " + selectedServices.size() + " services booked");
@@ -458,8 +458,8 @@ public class ServiceStation {
 
     // ===== 3. Process Service =====
     void processService() {
-        System.out.println("\n╔════════════════════════════════════╗");
-        System.out.println("║   PROCESS SERVICE                    ║");
+        System.out.println("╔══════════════════════════════════════╗");
+        System.out.println("║           PROCESS SERVICE            ║");
         System.out.println("╚══════════════════════════════════════╝");
 
         if (serviceQueue.isEmpty()) {
@@ -567,10 +567,10 @@ public class ServiceStation {
         }
 
         double sub = 0;
-        System.out.println("\n  ┌─────────────────────────────────────────────────────────────┐");
-        System.out.println("  │  INVOICE                                                     │");
+        System.out.println("  ┌─────────────────────────────────────────────────────────────┐");
+        System.out.println("  │                          INVOICE                            │");
         System.out.println("  ├─────────────────────────────────────────────────────────────┤");
-        System.out.println("  │  Customer : " + customer.name);
+        System.out.println("  │  Customer : " + customer.name );
         System.out.println("  │  Phone    : " + customer.phone);
         System.out.println("  │  Address  : " + customer.address);
         System.out.println("  ├─────────────────────────────────────────────────────────────┤");
