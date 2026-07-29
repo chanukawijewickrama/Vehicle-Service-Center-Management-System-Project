@@ -7,7 +7,7 @@ import servicecenter.algorithms.*;
 import java.util.*;
 
 public class ServiceStation {
-    // Arrays (Task 1)
+    // Arrays
     String[] services = {
             "Full Service",
             "Body Wash",
@@ -31,7 +31,7 @@ public class ServiceStation {
             {5000, 5500, 6500, 6500, 5000, 7000}
     };
 
-    // Data Structures
+    // Data structures
     VehicleLinkedList vehicles = new VehicleLinkedList();
     ServiceQueue serviceQueue = new ServiceQueue();
     UndoStack undoStack = new UndoStack();
@@ -40,10 +40,10 @@ public class ServiceStation {
     VehicleHashTable hashTable = new VehicleHashTable();
     ServiceGraph graph = new ServiceGraph();
 
-    // Set ADT (Task 2)
+    // set ADT
     Set<String> customerPhoneSet = new HashSet<>();
 
-    // Collections
+    // collections
     List<Customer> customers = new ArrayList<>();
     List<Service> completedServices = new ArrayList<>();
     Scanner sc = new Scanner(System.in);
@@ -125,7 +125,7 @@ public class ServiceStation {
             System.out.println("  ║  4. View All Services                ║");
             System.out.println("  ║  5. Generate Bill                    ║");
             System.out.println("  ║  6. View All Customers               ║");
-            System.out.println("  ║  8. Exit                             ║");
+            System.out.println("  ║  7. Exit                             ║");
             System.out.println("  ╚══════════════════════════════════════╝");
             System.out.print("  Choose: ");
 
@@ -139,8 +139,7 @@ public class ServiceStation {
                 case 4: viewServices(); break;
                 case 5: generateBill(); break;
                 case 6: viewAllCustomers(); break;
-                case 7: showComplexityAnalysis(); break;
-                case 8:
+                case 7:
                     System.out.println(" Thank you! Goodbye!");
                     return;
                 default:
