@@ -212,7 +212,7 @@ public class ServiceStation {
         System.out.println("║   REGISTER VEHICLE                   ║");
         System.out.println("╚══════════════════════════════════════╝");
 
-        System.out.print("  Vehicle Number: ");
+        System.out.print("  Vehicle Number(Ex:- ABC-1234): ");
         String num = sc.nextLine();
 
         if (vehicles.search(num) != null) {
@@ -458,8 +458,8 @@ public class ServiceStation {
 
     // ===== 3. Process Service =====
     void processService() {
-        System.out.println("\n╔══════════════════════════════════════╗");
-        System.out.println("║   PROCESS SERVICE (Queue - Task 1)║");
+        System.out.println("\n╔════════════════════════════════════╗");
+        System.out.println("║   PROCESS SERVICE                    ║");
         System.out.println("╚══════════════════════════════════════╝");
 
         if (serviceQueue.isEmpty()) {
@@ -490,9 +490,9 @@ public class ServiceStation {
 
     // ===== 4. View All Services =====
     void viewServices() {
-        System.out.println("\n╔══════════════════════════════════════╗");
+        System.out.println("\n╔═════════════════════════════════╗");
         System.out.println("║   ALL SERVICES                    ║");
-        System.out.println("╚══════════════════════════════════════╝");
+        System.out.println("╚═══════════════════════════════════╝");
 
         System.out.println("\n  COMPLETED SERVICES:");
         if (completedServices.isEmpty()) {
@@ -523,9 +523,9 @@ public class ServiceStation {
 
     // ===== 5. Generate Bill =====
     void generateBill() {
-        System.out.println("\n╔══════════════════════════════════════╗");
+        System.out.println("\n╔════════════════════════════════╗");
         System.out.println("║   GENERATE BILL                  ║");
-        System.out.println("╚══════════════════════════════════════╝");
+        System.out.println("╚══════════════════════════════════╝");
 
         System.out.print("  Customer Phone: ");
         String phone = sc.nextLine();
@@ -592,9 +592,9 @@ public class ServiceStation {
 
     // ===== 6. View All Customers =====
     void viewAllCustomers() {
-        System.out.println("\n╔══════════════════════════════════════╗");
+        System.out.println("\n╔════════════════════════════════╗");
         System.out.println("║   ALL CUSTOMERS                  ║");
-        System.out.println("╚══════════════════════════════════════╝");
+        System.out.println("╚══════════════════════════════════╝");
 
         if (customers.isEmpty()) {
             System.out.println("  No customers registered.");
@@ -617,9 +617,9 @@ public class ServiceStation {
 
     // ===== 7. Complexity Analysis (Option 7 විතරක්) =====
     void showComplexityAnalysis() {
-        System.out.println("\n╔═══════════════════════════════════════════════════════════════╗");
+        System.out.println("\n╔══════════════════════════════════════════════════════════╗");
         System.out.println("║   COMPLEXITY ANALYSIS (Task 4) - COMPLETE SUMMARY          ║");
-        System.out.println("╚═══════════════════════════════════════════════════════════════╝");
+        System.out.println("╚════════════════════════════════════════════════════════════╝");
 
         System.out.println("\n  ┌─────────────────────────────────────────────────────────────────────────┐");
         System.out.println("  │  DATA STRUCTURES                                                         │");
