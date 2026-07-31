@@ -488,8 +488,8 @@ public class ServiceStation {
 
     // ===== 4. View All Services =====
     void viewServices() {
-        System.out.println("\n╔═════════════════════════════════╗");
-        System.out.println("║   ALL SERVICES                    ║");
+        System.out.println("╔═══════════════════════════════════╗");
+        System.out.println("║           ALL SERVICES            ║");
         System.out.println("╚═══════════════════════════════════╝");
 
         System.out.println("\n  COMPLETED SERVICES:");
