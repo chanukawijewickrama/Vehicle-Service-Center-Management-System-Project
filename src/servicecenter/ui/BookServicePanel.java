@@ -23,6 +23,9 @@ public class BookServicePanel extends JPanel {
     private List<Double> selectedCosts;
     private double totalCost;
 
+    // 👇 මෙය Field එකක් ලෙස declare කරන්න
+    private JLabel totalLabel;
+
     public BookServicePanel(MainFrame frame, ServiceStation station) {
         this.frame = frame;
         this.station = station;
@@ -133,12 +136,12 @@ public class BookServicePanel extends JPanel {
         JScrollPane scrollPane = new JScrollPane(serviceList);
         formPanel.add(scrollPane, gbc);
 
-        // Total
+        // 👇 මෙය Field එකට assign කරන්න (local variable එකක් නෙවෙයි)
         gbc.gridx = 0;
         gbc.gridy = 5;
         gbc.gridwidth = 3;
         gbc.anchor = GridBagConstraints.EAST;
-        JLabel totalLabel = new JLabel("Total: Rs. 0.00");
+        totalLabel = new JLabel("Total: Rs. 0.00");
         totalLabel.setFont(new Font("Arial", Font.BOLD, 16));
         totalLabel.setForeground(new Color(0, 153, 76));
         formPanel.add(totalLabel, gbc);
@@ -204,16 +207,9 @@ public class BookServicePanel extends JPanel {
         updateTotal();
     }
 
+    // 👇 මෙය සරලව totalLabel එක update කරයි
     private void updateTotal() {
-        // Update total label
-        Component[] comps = ((GridBagLayout) ((JPanel) getComponent(1)).getLayout()).getLayoutComponents();
-        // Simple approach - find total label
-        for (Component c : ((JPanel) getComponent(1)).getComponents()) {
-            if (c instanceof JLabel && ((JLabel) c).getText().startsWith("Total:")) {
-                ((JLabel) c).setText("Total: Rs. " + String.format("%.2f", totalCost));
-                break;
-            }
-        }
+        totalLabel.setText("Total: Rs. " + String.format("%.2f", totalCost));
     }
 
     private void confirmBooking() {
