@@ -50,11 +50,11 @@ public class ServiceStation {
 
     public ServiceStation() {
         // Setup graph
-        graph.addVertex("Main");
-        graph.addVertex("City");
-        graph.addVertex("Airport");
-        graph.addEdge("Main", "City");
-        graph.addEdge("Main", "Airport");
+        graph.addVertex("Main Branch Padukka");
+        graph.addVertex("City Branch Maharagama");
+        graph.addVertex("Colombo Branch");
+        graph.addEdge("Main branch Padukka", "City Branch Maharagama");
+        graph.addEdge("Main Branch Padukka", "Colombo Branch");
 
         // Sample data
         Vehicle v1 = new Vehicle("ABC-1234", "Car", "Hyundai", "1500cc", "Petrol", "Dhananjaya", "0712345678");
@@ -488,8 +488,8 @@ public class ServiceStation {
 
     // ===== 4. View All Services =====
     void viewServices() {
-        System.out.println("\n╔═════════════════════════════════╗");
-        System.out.println("║   ALL SERVICES                    ║");
+        System.out.println("╔═══════════════════════════════════╗");
+        System.out.println("║           ALL SERVICES            ║");
         System.out.println("╚═══════════════════════════════════╝");
 
         System.out.println("\n  COMPLETED SERVICES:");
