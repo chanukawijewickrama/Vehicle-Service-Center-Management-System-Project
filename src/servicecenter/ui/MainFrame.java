@@ -5,14 +5,14 @@ import javax.swing.*;
 import java.awt.*;
 
 public class MainFrame extends JFrame {
-    private ServiceStation station;
-    private CardLayout cardLayout;
-    private JPanel mainPanel;
+    private final ServiceStation station;
+    private final CardLayout cardLayout;
+    private final JPanel mainPanel;
 
     public MainFrame() {
         station = new ServiceStation();
-        setTitle("AutoCare Service Center");
-        setSize(850, 650);
+        setTitle("🚗 AutoCare Service Center - Vehicle Service Management System");
+        setSize(900, 700);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         setResizable(false);
@@ -29,6 +29,7 @@ public class MainFrame extends JFrame {
         mainPanel.add(new ViewServicesPanel(this, station), "VIEW");
         mainPanel.add(new GenerateBillPanel(this, station), "BILL");
         mainPanel.add(new ViewCustomersPanel(this, station), "CUSTOMERS");
+        mainPanel.add(new ComplexityPanel(this, station), "COMPLEXITY"); // <-- මෙය add වෙලාද?
 
         add(mainPanel);
         cardLayout.show(mainPanel, "HOME");

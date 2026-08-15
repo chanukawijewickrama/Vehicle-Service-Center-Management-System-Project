@@ -4,11 +4,19 @@ import servicecenter.manager.ServiceStation;
 import servicecenter.model.Customer;
 
 import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.util.List;
 
 public class ViewCustomersPanel extends JPanel {
+    private final MainFrame frame;
+    private final ServiceStation station;
+    private JTable table;
+    private DefaultTableModel tableModel;
+
     public ViewCustomersPanel(MainFrame frame, ServiceStation station) {
+        this.frame = frame;
+        this.station = station;
         setLayout(new BorderLayout());
         setBackground(new Color(240, 248, 255));
 
@@ -31,13 +39,22 @@ public class ViewCustomersPanel extends JPanel {
         title.setForeground(Color.WHITE);
         header.add(title, BorderLayout.CENTER);
 
+        // Refresh Button in Header
+        JButton refreshBtn = new JButton("🔄 Refresh");
+        refreshBtn.setFont(new Font("Arial", Font.BOLD, 14));
+        refreshBtn.setBackground(Color.WHITE);
+        refreshBtn.setForeground(new Color(0, 102, 204));
+        refreshBtn.setFocusPainted(false);
+        refreshBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        refreshBtn.addActionListener(e -> refreshTable());
+        header.add(refreshBtn, BorderLayout.EAST);
+
         add(header, BorderLayout.NORTH);
 
         // Table
         String[] columns = {"No", "Name", "Phone", "Address", "Vehicles"};
-        Object[][] data = getCustomerData(station);
-
-        JTable table = new JTable(data, columns);
+        tableModel = new DefaultTableModel(columns, 0);
+        table = new JTable(tableModel);
         table.setFont(new Font("Arial", Font.PLAIN, 14));
         table.setRowHeight(30);
         table.getTableHeader().setFont(new Font("Arial", Font.BOLD, 14));
@@ -64,19 +81,41 @@ public class ViewCustomersPanel extends JPanel {
         footer.add(setLabel);
 
         add(footer, BorderLayout.SOUTH);
+
+        // Load initial data
+        refreshTable();
     }
 
-    private Object[][] getCustomerData(ServiceStation station) {
+    // ===== REFRESH METHOD =====
+    private void refreshTable() {
+        tableModel.setRowCount(0); // Clear table
         List<Customer> customers = station.customers;
-        Object[][] data = new Object[customers.size()][5];
+
         for (int i = 0; i < customers.size(); i++) {
             Customer c = customers.get(i);
-            data[i][0] = i + 1;
-            data[i][1] = c.name;
-            data[i][2] = c.phone;
-            data[i][3] = c.address;
-            data[i][4] = station.getVehiclesByPhone(c.phone).size();
+            int vehicleCount = station.getVehiclesByPhone(c.phone).size();
+            Object[] row = {
+                    i + 1,
+                    c.name,
+                    c.phone,
+                    c.address,
+                    vehicleCount
+            };
+            tableModel.addRow(row);
         }
-        return data;
+
+        // Update footer
+        Component[] comps = ((JPanel) getComponent(2)).getComponents();
+        for (Component comp : comps) {
+            if (comp instanceof JLabel) {
+                JLabel label = (JLabel) comp;
+                if (label.getText().startsWith("Total Customers:")) {
+                    label.setText("Total Customers: " + customers.size());
+                }
+                if (label.getText().contains("Set ADT:")) {
+                    label.setText(" | Set ADT: " + station.customerPhoneSet);
+                }
+            }
+        }
     }
 }

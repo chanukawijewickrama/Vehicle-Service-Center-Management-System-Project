@@ -1,6 +1,7 @@
 package servicecenter.ui;
 
 import servicecenter.manager.ServiceStation;
+import servicecenter.model.Customer;
 import servicecenter.model.Vehicle;
 
 import javax.swing.*;
@@ -97,14 +98,16 @@ public class RegisterVehiclePanel extends JPanel {
         add(formPanel, BorderLayout.CENTER);
     }
 
+    // ===== FIXED: registerVehicle() =====
     private void registerVehicle() {
         String number = numberField.getText().trim();
-        String phone = phoneField.getText().trim();
+        String phone = phoneField.getText().trim();  // <-- TRIM කරන්න!
         String name = nameField.getText().trim();
         String address = addressField.getText().trim();
         String model = modelField.getText().trim();
         String engine = engineField.getText().trim();
 
+        // Validation
         if (number.isEmpty() || phone.isEmpty() || name.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Please fill in all required fields!", "Error", JOptionPane.ERROR_MESSAGE);
             return;
@@ -114,6 +117,17 @@ public class RegisterVehiclePanel extends JPanel {
         if (station.vehicles.search(number) != null) {
             JOptionPane.showMessageDialog(this, "Vehicle already exists!", "Error", JOptionPane.ERROR_MESSAGE);
             return;
+        }
+
+        // ===== FIX: Customer Register කරන කොටස =====
+        Customer customer = station.findCustomerByPhone(phone);
+        if (customer == null) {
+            // New customer - add to list (Address included)
+            station.customers.add(new Customer(name, phone, address));
+            station.customerPhoneSet.add(phone);
+            System.out.println("✅ New Customer Registered: " + name + " (" + phone + ")"); // Debug
+        } else {
+            System.out.println("✅ Existing Customer Found: " + customer.name);
         }
 
         String type = (String) typeCombo.getSelectedItem();
@@ -128,7 +142,7 @@ public class RegisterVehiclePanel extends JPanel {
         station.hashTable.put(v);
         station.undoStack.push("Registered: " + number);
 
-        JOptionPane.showMessageDialog(this, "✅ Vehicle Registered Successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
+        JOptionPane.showMessageDialog(this, "✅ Vehicle Registered Successfully!\nCustomer: " + name + "\nVehicle: " + number, "Success", JOptionPane.INFORMATION_MESSAGE);
         clearFields();
     }
 
