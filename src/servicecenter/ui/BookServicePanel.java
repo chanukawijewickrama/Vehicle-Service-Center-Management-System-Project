@@ -32,17 +32,17 @@ public class BookServicePanel extends JPanel {
         this.totalCost = 0;
 
         setLayout(new BorderLayout());
-        setBackground(new Color(240, 248, 255));
+        setBackground(new Color(0, 0, 0, 0));
 
         // Header
         JPanel header = new JPanel(new BorderLayout());
-        header.setBackground(new Color(0, 102, 204));
+        header.setBackground(new Color(0, 102, 204, 0));
         header.setPreferredSize(new Dimension(850, 60));
 
         JButton backBtn = new JButton("← Back");
         backBtn.setFont(new Font("Arial", Font.BOLD, 14));
         backBtn.setBackground(Color.WHITE);
-        backBtn.setForeground(new Color(0, 102, 204));
+        backBtn.setForeground(new Color(0, 102, 204, 0));
         backBtn.setFocusPainted(false);
         backBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
         backBtn.addActionListener(e -> frame.showPanel("HOME"));
@@ -57,7 +57,7 @@ public class BookServicePanel extends JPanel {
 
         // Form
         JPanel formPanel = new JPanel(new GridBagLayout());
-        formPanel.setBackground(new Color(240, 248, 255));
+        formPanel.setBackground(new Color(240, 248, 255, 0));
         formPanel.setBorder(BorderFactory.createEmptyBorder(20, 40, 20, 40));
 
         GridBagConstraints gbc = new GridBagConstraints();
@@ -75,7 +75,7 @@ public class BookServicePanel extends JPanel {
         // Load Vehicles Button
         gbc.gridx = 2;
         JButton loadBtn = new JButton("Load Vehicles");
-        loadBtn.setBackground(new Color(0, 102, 204));
+        loadBtn.setBackground(new Color(0, 102, 204, 0));
         loadBtn.setForeground(Color.WHITE);
         loadBtn.setFocusPainted(false);
         loadBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
@@ -107,7 +107,7 @@ public class BookServicePanel extends JPanel {
         // Add Service Button
         gbc.gridx = 2;
         JButton addBtn = new JButton("+ Add");
-        addBtn.setBackground(new Color(0, 153, 76));
+        addBtn.setBackground(new Color(27, 27, 27, 0));
         addBtn.setForeground(Color.WHITE);
         addBtn.setFocusPainted(false);
         addBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
@@ -123,7 +123,7 @@ public class BookServicePanel extends JPanel {
         gbc.gridwidth = 2;
         serviceIdField = new JTextField(20);
         serviceIdField.setEditable(false);  // <-- User cannot edit, auto-generated!
-        serviceIdField.setBackground(new Color(230, 230, 230));
+        serviceIdField.setBackground(new Color(230, 230, 230, 0));
         formPanel.add(serviceIdField, gbc);
 
         // Service List
@@ -147,7 +147,7 @@ public class BookServicePanel extends JPanel {
         gbc.anchor = GridBagConstraints.EAST;
         totalLabel = new JLabel("💰 Total: Rs. 0.00");
         totalLabel.setFont(new Font("Arial", Font.BOLD, 16));
-        totalLabel.setForeground(new Color(0, 153, 76));
+        totalLabel.setForeground(new Color(0, 153, 76, 0));
         formPanel.add(totalLabel, gbc);
 
         // Book Button
@@ -158,7 +158,7 @@ public class BookServicePanel extends JPanel {
 
         JButton bookBtn = new JButton("✅ Confirm Booking");
         bookBtn.setFont(new Font("Arial", Font.BOLD, 16));
-        bookBtn.setBackground(new Color(0, 153, 76));
+        bookBtn.setBackground(new Color(0, 153, 76, 0));
         bookBtn.setForeground(Color.WHITE);
         bookBtn.setFocusPainted(false);
         bookBtn.setPreferredSize(new Dimension(200, 45));
