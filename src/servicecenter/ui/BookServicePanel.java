@@ -15,8 +15,10 @@ public class BookServicePanel extends JPanel {
     private final MainFrame frame;
     private final ServiceStation station;
 
-    private JTextField phoneField, serviceIdField;
-    private JComboBox<String> vehicleCombo, serviceCombo;
+    private JTextField phoneField;
+    private JTextField serviceIdField;
+    private JComboBox<String> vehicleCombo;
+    private JComboBox<String> serviceCombo;
     private final DefaultListModel<String> serviceListModel;
     private JList<String> serviceList;
     private JLabel totalLabel;
@@ -32,17 +34,17 @@ public class BookServicePanel extends JPanel {
         this.totalCost = 0;
 
         setLayout(new BorderLayout());
-        setBackground(new Color(0, 0, 0, 0));
+        setBackground(new Color(240, 248, 255)); // Light blue background
 
-        // Header
+        // ===== HEADER =====
         JPanel header = new JPanel(new BorderLayout());
-        header.setBackground(new Color(0, 102, 204, 0));
+        header.setBackground(new Color(0, 102, 204)); // Solid blue
         header.setPreferredSize(new Dimension(850, 60));
 
         JButton backBtn = new JButton("← Back");
         backBtn.setFont(new Font("Arial", Font.BOLD, 14));
         backBtn.setBackground(Color.WHITE);
-        backBtn.setForeground(new Color(0, 102, 204, 0));
+        backBtn.setForeground(new Color(0, 102, 204));
         backBtn.setFocusPainted(false);
         backBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
         backBtn.addActionListener(e -> frame.showPanel("HOME"));
@@ -55,44 +57,46 @@ public class BookServicePanel extends JPanel {
 
         add(header, BorderLayout.NORTH);
 
-        // Form
+        // ===== FORM PANEL =====
         JPanel formPanel = new JPanel(new GridBagLayout());
-        formPanel.setBackground(new Color(240, 248, 255, 0));
+        formPanel.setBackground(new Color(240, 248, 255));
         formPanel.setBorder(BorderFactory.createEmptyBorder(20, 40, 20, 40));
 
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(6, 10, 6, 10);
         gbc.fill = GridBagConstraints.HORIZONTAL;
 
-        // Phone
+        // --- Phone ---
         gbc.gridx = 0;
         gbc.gridy = 0;
         formPanel.add(new JLabel("📱 Phone Number:"), gbc);
         gbc.gridx = 1;
         phoneField = new JTextField(20);
+        phoneField.setBackground(Color.WHITE);
         formPanel.add(phoneField, gbc);
 
         // Load Vehicles Button
         gbc.gridx = 2;
         JButton loadBtn = new JButton("Load Vehicles");
-        loadBtn.setBackground(new Color(0, 102, 204, 0));
+        loadBtn.setBackground(new Color(0, 102, 204));
         loadBtn.setForeground(Color.WHITE);
         loadBtn.setFocusPainted(false);
         loadBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
         loadBtn.addActionListener(e -> loadVehicles());
         formPanel.add(loadBtn, gbc);
 
-        // Vehicle
+        // --- Vehicle ---
         gbc.gridx = 0;
         gbc.gridy = 1;
         formPanel.add(new JLabel("🚗 Select Vehicle:"), gbc);
         gbc.gridx = 1;
         gbc.gridwidth = 2;
         vehicleCombo = new JComboBox<>();
+        vehicleCombo.setBackground(Color.WHITE);
         vehicleCombo.addItem("-- Select Vehicle --");
         formPanel.add(vehicleCombo, gbc);
 
-        // Service
+        // --- Service ---
         gbc.gridx = 0;
         gbc.gridy = 2;
         gbc.gridwidth = 1;
@@ -102,19 +106,20 @@ public class BookServicePanel extends JPanel {
         String[] services = {"Full Service", "Body Wash", "Interior Clean", "Oil & Filter Change",
                 "Wheel Alignment", "Engine Tune-up", "Vehicle Inspection Report"};
         serviceCombo = new JComboBox<>(services);
+        serviceCombo.setBackground(Color.WHITE);
         formPanel.add(serviceCombo, gbc);
 
         // Add Service Button
         gbc.gridx = 2;
         JButton addBtn = new JButton("+ Add");
-        addBtn.setBackground(new Color(27, 27, 27, 0));
+        addBtn.setBackground(new Color(0, 153, 76));
         addBtn.setForeground(Color.WHITE);
         addBtn.setFocusPainted(false);
         addBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
         addBtn.addActionListener(e -> addService());
         formPanel.add(addBtn, gbc);
 
-        // Service ID (Auto-generated, Disabled for editing)
+        // --- Service ID (Auto-generated) ---
         gbc.gridx = 0;
         gbc.gridy = 3;
         gbc.gridwidth = 1;
@@ -122,11 +127,12 @@ public class BookServicePanel extends JPanel {
         gbc.gridx = 1;
         gbc.gridwidth = 2;
         serviceIdField = new JTextField(20);
-        serviceIdField.setEditable(false);  // <-- User cannot edit, auto-generated!
-        serviceIdField.setBackground(new Color(230, 230, 230, 0));
+        serviceIdField.setEditable(false);
+        serviceIdField.setBackground(new Color(230, 230, 230));
+        serviceIdField.setForeground(Color.BLACK);
         formPanel.add(serviceIdField, gbc);
 
-        // Service List
+        // --- Selected Services List ---
         gbc.gridx = 0;
         gbc.gridy = 4;
         gbc.gridwidth = 3;
@@ -136,21 +142,22 @@ public class BookServicePanel extends JPanel {
         gbc.gridwidth = 3;
         serviceListModel = new DefaultListModel<>();
         serviceList = new JList<>(serviceListModel);
+        serviceList.setBackground(Color.WHITE);
         serviceList.setPreferredSize(new Dimension(400, 80));
         JScrollPane scrollPane = new JScrollPane(serviceList);
         formPanel.add(scrollPane, gbc);
 
-        // Total
+        // --- Total ---
         gbc.gridx = 0;
         gbc.gridy = 6;
         gbc.gridwidth = 3;
         gbc.anchor = GridBagConstraints.EAST;
         totalLabel = new JLabel("💰 Total: Rs. 0.00");
         totalLabel.setFont(new Font("Arial", Font.BOLD, 16));
-        totalLabel.setForeground(new Color(0, 153, 76, 0));
+        totalLabel.setForeground(new Color(0, 153, 76));
         formPanel.add(totalLabel, gbc);
 
-        // Book Button
+        // --- Confirm Button ---
         gbc.gridx = 0;
         gbc.gridy = 7;
         gbc.gridwidth = 3;
@@ -158,7 +165,7 @@ public class BookServicePanel extends JPanel {
 
         JButton bookBtn = new JButton("✅ Confirm Booking");
         bookBtn.setFont(new Font("Arial", Font.BOLD, 16));
-        bookBtn.setBackground(new Color(0, 153, 76, 0));
+        bookBtn.setBackground(new Color(0, 153, 76));
         bookBtn.setForeground(Color.WHITE);
         bookBtn.setFocusPainted(false);
         bookBtn.setPreferredSize(new Dimension(200, 45));
@@ -168,7 +175,7 @@ public class BookServicePanel extends JPanel {
 
         add(formPanel, BorderLayout.CENTER);
 
-        // ===== Auto-generate initial Service ID =====
+        // Auto-generate Service ID
         updateServiceIdField();
     }
 
@@ -202,7 +209,8 @@ public class BookServicePanel extends JPanel {
     }
 
     private void addService() {
-        String vehicle = (String) vehicleCombo.getSelectedItem();
+        Object selectedVehicleObj = vehicleCombo.getSelectedItem();
+        String vehicle = (selectedVehicleObj != null) ? selectedVehicleObj.toString() : null;
         String service = (String) serviceCombo.getSelectedItem();
 
         if (vehicle == null || vehicle.contains("Select") || vehicle.contains("No")) {
@@ -217,14 +225,13 @@ public class BookServicePanel extends JPanel {
 
         serviceListModel.addElement(service + " - Rs. " + String.format("%.2f", price));
         updateTotal();
-        updateServiceIdField(); // Refresh ID just in case
+        updateServiceIdField();
     }
 
     private void updateTotal() {
         totalLabel.setText("💰 Total: Rs. " + String.format("%.2f", totalCost));
     }
 
-    // ===== AUTO-GENERATE SERVICE ID =====
     private void updateServiceIdField() {
         int nextId = station.serviceQueue.size() + station.completedServices.size() + 1;
         serviceIdField.setText("S" + String.format("%03d", nextId));
@@ -237,7 +244,12 @@ public class BookServicePanel extends JPanel {
         }
 
         String phone = phoneField.getText().trim();
-        String vehicleStr = (String) vehicleCombo.getSelectedItem();
+        Object selectedVehicleObj = vehicleCombo.getSelectedItem();
+        if (selectedVehicleObj == null) {
+            JOptionPane.showMessageDialog(this, "⚠️ Please select a vehicle!", "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        String vehicleStr = selectedVehicleObj.toString();
         String serviceId = serviceIdField.getText().trim();
 
         Customer customer = station.findCustomerByPhone(phone);
@@ -246,8 +258,13 @@ public class BookServicePanel extends JPanel {
             return;
         }
 
-        String vehicleNumber = vehicleStr.split(" - ")[0];
-        // Use the auto-generated one
+        // Extract vehicle number safely
+        String vehicleNumber;
+        if (vehicleStr.contains(" - ")) {
+            vehicleNumber = vehicleStr.split(" - ")[0];
+        } else {
+            vehicleNumber = vehicleStr;
+        }
 
         for (int i = 0; i < selectedServices.size(); i++) {
             String sid = serviceId + "-" + String.format("%02d", (i + 1));
@@ -256,7 +273,7 @@ public class BookServicePanel extends JPanel {
             station.undoStack.push("Booked: " + sid);
         }
 
-        JOptionPane.showMessageDialog(this, "✅ " + selectedServices.size() + " service(s) booked successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
+        JOptionPane.showMessageDialog(this, "✅ " + selectedServices.size() + " service(s) booked successfully!\nCustomer: " + customer.name + "\nVehicle: " + vehicleNumber, "Success", JOptionPane.INFORMATION_MESSAGE);
 
         // Reset
         selectedServices.clear();
@@ -264,6 +281,6 @@ public class BookServicePanel extends JPanel {
         totalCost = 0;
         serviceListModel.clear();
         updateTotal();
-        updateServiceIdField(); // Generate new ID for next booking
+        updateServiceIdField();
     }
 }
