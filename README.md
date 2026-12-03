@@ -6,11 +6,11 @@ This is a desktop application built for the **CCS2300 - Data Structures and Algo
 The core requirement of this project was to implement all major data structures by hand (from scratch) rather than relying entirely on Java's built-in collections, to demonstrate a deep understanding of how they work under the hood.
 
 ## 👥 Team Members (Group 38)
-* **J.K.D.D.P. Jayaneththi** (cit-25-01-0073) - *Team Lead / Arrays, Linked List, Linear Search, Hash Table*
-* **R.P.G. Randila** (cit-25-01-0316) - *Stack, Queue, Bubble Sort*
-* **M.H.G.M.V. Jayawardhana** (cit-25-01-0860) - *BST, Selection Sort*
-* **W.B.T.I. Dhananjaya** (cit-25-01-0005) - *AVL Tree, Insertion Sort*
-* **R.A.C.D. Wijewickrama** (cit-25-01-0279) - *Graph (BFS/DFS), Merge Sort, Quick Sort*
+* **J.K.D.D.P. Jayaneththi**  - *Team Lead / Arrays, Linked List, Linear Search, Hash Table*
+* **R.P.G. Randila**  - *Stack, Queue, Bubble Sort*
+* **M.H.G.M.V. Jayawardhana**  - *BST, Selection Sort*
+* **W.B.T.I. Dhananjaya**  - *AVL Tree, Insertion Sort*
+* **R.A.C.D. Wijewickrama**  - *Graph (BFS/DFS), Merge Sort, Quick Sort*
 
 ## 🛠️ Tech Stack
 * **Language:** Java
