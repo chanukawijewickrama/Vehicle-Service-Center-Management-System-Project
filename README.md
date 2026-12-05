@@ -27,5 +27,4 @@ The core requirement of this project was to implement all major data structures 
 
 ## 🚀 How to Run the Project
 1. Clone the repository:
-   ```bash
-  https://github.com/chanukawijewickrama/Vehicle-Service-Center-Management-System-Project.git
+   ```bash https://github.com/chanukawijewickrama/Vehicle-Service-Center-Management-System-Project.git
